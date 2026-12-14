@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { LinkPreview } from "@/components/link-preview"
 import { Section, Wire, chipClass, linkClass } from "@/components/section"
 import { GithubGraph } from "@/components/github-graph"
 import { StackWall } from "@/components/stack-wall"
@@ -80,7 +81,20 @@ export default function Home() {
             <li key={`${role.company}-${role.title}`} className="flex items-baseline justify-between gap-4 text-[15px]">
               <span className="min-w-0">
                 <span className="font-medium">{role.title}</span>{" "}
-                <span className="text-muted-foreground">at {role.company}</span>
+                <span className="text-muted-foreground">
+                  at{" "}
+                  {role.url ? (
+                    <LinkPreview
+                      href={role.url}
+                      className="text-foreground underline decoration-border underline-offset-[3px] transition-colors hover:text-taxi-ink hover:decoration-taxi-ink"
+                    >
+                      {role.company}
+                      <ArrowUpRight className="ml-0.5 inline size-3.5 -translate-y-px text-muted-foreground" aria-hidden />
+                    </LinkPreview>
+                  ) : (
+                    role.company
+                  )}
+                </span>
               </span>
               <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">
                 {formatDateRange(role.start, role.end)}
