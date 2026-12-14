@@ -179,6 +179,43 @@ export const DATA = {
       ],
     },
     {
+      title: "Signal",
+      description:
+        "AI research desk for NSE-listed stocks: a team of agents commits to probability forecasts, ties every claim to a verified source passage, and quarantines unverified or poisoned inputs. Paper trading only. Built at the PromptWaves hackathon.",
+      technologies: ["Python", "FastAPI", "Rust", "React", "TypeScript", "NVIDIA NIM", "SQLite"],
+      links: [
+        { type: "Website", href: "https://signal-bbzp.onrender.com/", icon: Globe },
+        { type: "Source", href: "https://github.com/koustavx08/pnpm-signal", icon: Github },
+      ],
+    },
+    {
+      title: "RecoverAI",
+      description:
+        "AI-assisted revenue recovery for failed and abandoned payments: works out why each payment failed, picks a bounded recovery action, and verifies the result. Ships as a CLI (npx recoverai) and a Next.js merchant dashboard.",
+      technologies: ["TypeScript", "Next.js", "Claude API", "Prisma", "SQLite", "Razorpay"],
+      links: [
+        { type: "Website", href: "https://recoverai-demo.vercel.app", icon: Globe },
+        { type: "Source", href: "https://github.com/koustavx08/recoverai", icon: Github },
+      ],
+    },
+    {
+      title: "TRACE-X",
+      description:
+        "Crypto fraud attribution platform for investigators (SIH 2026): traces fund flows from suspect wallets, flags peel chains and mixer use, scores risk with explainable factors, and identifies the exchange the funds most likely reached.",
+      technologies: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Neo4j", "Redis", "Claude API"],
+      links: [{ type: "Source", href: "https://github.com/koustavx08/trace-x", icon: Github }],
+    },
+    {
+      title: "CLOAK",
+      description:
+        "Decentralized secrets sharing for dev teams: .env bundles are encrypted end to end (AES-256-GCM, X25519), stored on IPFS, and unlocked through access granted by Stellar Soroban smart contracts.",
+      technologies: ["TypeScript", "Next.js", "Rust", "Soroban", "Stellar", "IPFS"],
+      links: [
+        { type: "Website", href: "https://cloak-dashboard-psi.vercel.app", icon: Globe },
+        { type: "Source", href: "https://github.com/koustavx08/cloak", icon: Github },
+      ],
+    },
+    {
       title: "ATScribe",
       description: "Production-ready MERN app for creating ATS-optimized resumes using AI.",
       technologies: ["TypeScript", "React", "Node.js", "MongoDB"],
