@@ -129,14 +129,14 @@ components:
 
 **Creative North Star: "Tram Wire Dusk"**
 
-The site is the sky over Kolkata seen from a rooftop. A full-bleed sky band crosses the top of every page, strung with sagging tram catenary, and fades down into the page through a faint silhouette of north-Kolkata roofs with their water tanks and antenna poles. The dark theme shows a night sky with stars and a crescent moon; the light theme shows a hazy day sky with the sun. It rains when it rains there, and the wires sway once on load as if a tram just passed. Everything below that band is quiet: one narrow column of warm charcoal (or monsoon-washed paper in light theme), bone text, and a single enamel accent, taxi yellow.
+The site is the sky over Kolkata seen from a rooftop. A full-bleed sky band crosses the top of every page, strung with sagging tram catenary, and fades down into the page through a faint silhouette of north-Kolkata roofs with their water tanks and antenna poles. The sky is tinted by the real hour in Kolkata (night, dawn, day, dusk), whatever the theme. It rains when it rains there, and the wires sway once on load as if a tram just passed. Everything below that band is quiet: one narrow column of warm charcoal (or monsoon-washed paper in light theme), bone text, and a single enamel accent, taxi yellow.
 
 The system is compact and personal rather than corporate. Headings are small and casual, sections are short, and proof (a live GitHub graph, a stack wall of real logos, the lead project, real roles) sits a scroll away from the name. Density is moderate: generous vertical rhythm between sections, tight internal spacing within them. Lists are hairline-ruled rows that open on demand, not grids of cards.
 
-Confirmed rejections: no centred hero with a big name and three buttons. The owner chose the reference site's night sky (stars, crescent moon, soft fade) for the header; the tram wires, rooftops and live Kolkata line keep it his own.
+Confirmed rejections: no centred hero with a big name and three buttons. The header layout follows the reference site at the owner's request (avatar beside the name, square buttons top-right, a soft landing into the page); the live Kolkata sky, tram wires and rooftops keep it his own.
 
 **Key Characteristics:**
-- One full-bleed scene (the sky band, 260px) and one 672px column; nothing else runs edge to edge.
+- One full-bleed scene (the sky band, 212px) and one 672px column; nothing else runs edge to edge.
 - Taxi yellow is the only accent and means live, active or chosen.
 - Flat: no shadows anywhere. Depth is a one-step tonal shift plus hairlines.
 - Pills for everything you tap, 16px corners for containers, sagging wires for dividers.
@@ -196,7 +196,7 @@ A warm-neutral ground in two themes with a single enamel-yellow accent; every ne
 
 ## Layout
 
-A single centred column, 672px wide with 20px gutters, holds everything below the sky. The sky band is the only full-bleed element: 260px tall, absolutely positioned behind the header. The instrument line sits at the top of the column (live dot, "Kolkata", temperature and condition, local time); the resume and theme icon buttons sit at the viewport's top-right corner. Below, the 64px avatar and the name with its handle line sit side by side, then the tab nav, all over the sky's fade into the page.
+A single centred column, 672px wide with 20px gutters, holds everything below the sky. The sky band is the only full-bleed element: 212px tall, absolutely positioned behind the header. The instrument line sits at the top of the column (live dot, "Kolkata", temperature and condition, local time); the resume and theme icon buttons sit at the viewport's top-right corner. Below, the 64px avatar and the name with its handle line sit side by side, then the tab nav, all over the sky's fade into the page.
 
 Vertical rhythm: sections are 48px apart (40px for the first), a heading sits 16px above its content, and sections are grouped by a short Wire divider rather than by background bands. Rows inside lists are 14–16px tall in padding and separated by hairlines, with a hairline above the first and below the last.
 
@@ -207,7 +207,7 @@ Responsive behavior is mostly the column narrowing. At the 640px breakpoint the 
 
 ## Elevation & Depth
 
-The system is flat. There are no box-shadows anywhere. Depth comes from a one-step tonal shift (page ground to card surface) and 1px hairline borders. The only spatial effect is in the sky scene itself: layered gradient, stars and moon glow (or sun haze), wires, and the rooftop silhouette dissolving into the page.
+The system is flat. There are no box-shadows anywhere. Depth comes from a one-step tonal shift (page ground to card surface) and 1px hairline borders. The only spatial effect is in the sky scene itself: layered gradient, wires, and the rooftop silhouette dissolving into the page.
 
 ### Named Rules
 **The No-Shadow Rule.** Surfaces never cast shadows, at rest or on hover. Hover changes fill or text color; it never lifts.
@@ -228,7 +228,7 @@ Tactile but unshowy: pills with a short label and a 14px leading icon.
 - **Shape:** Full pill (9999px).
 - **Solid:** Foreground fill (bone in dark, ink in light) with page-colored text. The form's "Send message" (8px 20px, 600 weight) and a project's live-site link. Hover drops to 90% opacity; disabled sits at 60%.
 - **Outline:** 1px hairline border, transparent fill, 500 weight. "Resume", "Source", "Send another message". Hover fills with the raised neutral.
-- **Icon button:** 32px square, 8px corners, foreground fill at 85% with page-colored icon (bone squares on the night sky, ink squares on the day sky), soft drop shadow; full opacity on hover. Header top-right only.
+- **Icon button:** 32px square, 8px corners, foreground fill at 85% with a page-colored icon, soft drop shadow; full opacity on hover. Header top-right only.
 - **Focus:** Every interactive element shows a 2px solid outline in the ring color (taxi-ink on paper, yellow on charcoal), offset 2px.
 
 ### Chips
@@ -253,7 +253,7 @@ Tactile but unshowy: pills with a short label and a 14px leading icon.
 - **Footer:** Wire divider, a one-line sign-off, a row of 36px round icon-only social links, and a 12px copyright line, all centred and muted.
 
 ### Sky Band (signature)
-The header scene, chosen by theme. Dark: a navy night gradient (#070b1d to the page ground) with about 90 stars, a few of them twinkling, and a crescent moon with a soft glow. Light: a hazy blue day gradient (#7ea3c8 to the page ground) with a sun and warm haze. Falling 1px rain streaks appear when it is raining in Kolkata. Over it, the catenary: one feeder wire, the contact-wire pair with droppers, and span wires out past the edges, lit faintly at night and silhouetted by day, swaying once on load (1.6s, ease-out-expo). A rooftop silhouette in the page color and a 96px gradient fade carry the sky down into the page. Instrument text uses the foreground color, so it reads on both skies.
+The header scene. A three-stop vertical gradient chosen by Kolkata hour (night 20:00–05:00, dawn 05:00–07:00, day 07:00–16:00, dusk 16:00–20:00), with a multiply-blended grey veil when it is cloudy and falling 1px rain streaks when it is raining. Over it, the catenary: two thin feeder wires, the heavier contact-wire pair (2.6px and 1.8px) with droppers, and span wires out past the edges, all swaying once on load (1.6s, ease-out-expo). One yellow spark marks the trolley's contact point and pulses with the live dot. A short rooftop silhouette in the page color, softened by a 48px fade, lands the sky just above the tab nav. The instrument line and the name block sit on the sky, so they take their ink from the sky phase, not the theme.
 
 ### Face-out and Spines (signature)
 Projects are a rack. The lead project is turned face-out as the one card: display-size title, body description, meta-size tech list, link pills. The rest are spines: a hairline-ruled list of native disclosure rows, each a title, a muted three-tech summary (from 640px), and a chevron that rotates 180° when open. Work history uses the same spine pattern with dates and duration right-aligned in meta type; the two most recent roles start open.
@@ -276,7 +276,7 @@ The header instrument line, the GitHub contribution graph and the Spotify line e
 - **Don't** add box-shadows or hover lifts; the system is flat.
 - **Don't** introduce a second accent hue, cool greys, pure black or pure white.
 - **Don't** use yellow to decorate or to highlight static facts.
-- **Don't** drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired night sky his own.
+- **Don't** drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired header his own.
 - **Don't** open a page with a centred hero, big name and three buttons.
 - **Don't** add a second typeface or all-caps labels above headings.
 - **Don't** run anything but the sky band full-bleed.
