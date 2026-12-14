@@ -8,6 +8,12 @@ import { DATA } from "@/data/resume"
 // ponytail: unauthenticated GitHub API (60 req/h per IP, shared on Vercel). Set GITHUB_TOKEN
 // (read-only, no scopes needed) in Vercel if the section ever goes missing.
 const MIN_STARS = 1
+// repos that pass the star check but shouldn't show
+const HIDDEN = new Set([
+  "vedanthk-engr/promptwaves-submissions",
+  "Subham19181/Legiwise.ai",
+  "ritaban06/online-event-collab-platform",
+])
 
 type PR = { title: string; url: string; number: number; merged: boolean; date: string }
 type Repo = { name: string; url: string; stars: number; prs: PR[] }
@@ -47,6 +53,7 @@ async function getContributions(): Promise<Repo[]> {
   const byRepo = new Map<string, PR[]>()
   for (const i of prs) {
     const name = i.repository_url.replace("https://api.github.com/repos/", "")
+    if (HIDDEN.has(name)) continue
     const list = byRepo.get(name) ?? []
     list.push({
       title: i.title,
