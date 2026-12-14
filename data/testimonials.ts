@@ -1,4 +1,4 @@
-import type { Testimonial } from "@/components/ui/animated-testimonials"
+import type { Testimonial } from "@/lib/types"
 
 export const testimonials: Testimonial[] = [
   {

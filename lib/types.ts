@@ -11,10 +11,9 @@ export interface SocialLink {
   icon: LucideIcon
 }
 
-export interface SkillCategory {
-  title: string
-  icon: LucideIcon
-  skills: string[]
+export interface StackItem {
+  name: string
+  slug: string
 }
 
 /** Dates are stored sortable ("YYYY-MM") so no component ever hardcodes a formatted label. */
@@ -63,4 +62,12 @@ export interface Achievement {
   date: string
   sortDate: string
   description: string
+}
+
+export interface Testimonial {
+  quote: string
+  name: string
+  designation: string
+  src: string
+  linkedin?: string
 }

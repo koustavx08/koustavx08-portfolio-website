@@ -1,9 +1,8 @@
 import { Github, Linkedin, Mail, Globe, Instagram } from "lucide-react"
-import { Code, Server, Database, Brain, Blocks, Wrench } from "lucide-react"
 import type {
   NavItem,
   SocialLink,
-  SkillCategory,
+  StackItem,
   WorkExperience,
   Project,
   EducationEntry,
@@ -14,6 +13,7 @@ import type {
 export const DATA = {
   name: "Koustav Singh",
   initials: "KS",
+  handle: "koustavx08",
   url: "https://koustavx08.vercel.app",
   location: "Kolkata, India",
   headline: "Full-Stack Software Engineer & Web3 Developer",
@@ -24,15 +24,9 @@ export const DATA = {
   resumeUrl: "/resume.pdf",
 
   navbar: [
-    { href: "#about", label: "About" },
-    { href: "#work", label: "Work" },
-    { href: "#projects", label: "Projects" },
-    { href: "#skills", label: "Skills" },
-    { href: "#leadership", label: "Leadership" },
-    { href: "#testimonials", label: "Testimonials" },
-    { href: "#education", label: "Education" },
-    { href: "#achievements", label: "Achievements" },
-    { href: "#contact", label: "Contact" },
+    { href: "/", label: "home" },
+    { href: "/projects", label: "projects" },
+    { href: "/experience", label: "experience" },
   ] satisfies NavItem[],
 
   contact: {
@@ -62,38 +56,37 @@ export const DATA = {
     } satisfies Record<string, SocialLink>,
   },
 
-  skills: [
-    {
-      title: "Full-Stack Development",
-      icon: Code,
-      skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML/CSS"],
-    },
-    {
-      title: "Backend Engineering",
-      icon: Server,
-      skills: ["Node.js", "Express.js", "REST APIs", "GraphQL", "MongoDB", "PostgreSQL"],
-    },
-    {
-      title: "Databases & Cloud",
-      icon: Database,
-      skills: ["MongoDB", "PostgreSQL", "Supabase", "Firebase", "Redis"],
-    },
-    {
-      title: "AI / Generative Tech",
-      icon: Brain,
-      skills: ["LLMs", "Groq API", "OpenAI", "Gemini API", "Prompt Engineering"],
-    },
-    {
-      title: "Web3 & Blockchain",
-      icon: Blocks,
-      skills: ["Smart Contracts", "Solidity", "Web3.js", "Ethers.js", "DApps", "MetaMask Integration"],
-    },
-    {
-      title: "Tools & Platforms",
-      icon: Wrench,
-      skills: ["Git", "GitHub", "Docker", "CI/CD", "Agile/Scrum", "Clerk Auth", "Stripe"],
-    },
-  ] satisfies SkillCategory[],
+  // slug = simple-icons id; the SVG lives at public/stack/<slug>.svg (CC0, from cdn.simpleicons.org) and renders as a monochrome mask
+  stack: [
+    { name: "TypeScript", slug: "typescript" },
+    { name: "JavaScript", slug: "javascript" },
+    { name: "React", slug: "react" },
+    { name: "Next.js", slug: "nextdotjs" },
+    { name: "React Native", slug: "react" },
+    { name: "Expo", slug: "expo" },
+    { name: "HTML5", slug: "html5" },
+    { name: "CSS", slug: "css" },
+    { name: "Node.js", slug: "nodedotjs" },
+    { name: "Express", slug: "express" },
+    { name: "GraphQL", slug: "graphql" },
+    { name: "MongoDB", slug: "mongodb" },
+    { name: "PostgreSQL", slug: "postgresql" },
+    { name: "Redis", slug: "redis" },
+    { name: "Supabase", slug: "supabase" },
+    { name: "Firebase", slug: "firebase" },
+    { name: "Solidity", slug: "solidity" },
+    { name: "Web3.js", slug: "web3dotjs" },
+    { name: "Ethers.js", slug: "ethers" },
+    { name: "IPFS", slug: "ipfs" },
+    { name: "Gemini API", slug: "googlegemini" },
+    { name: "TensorFlow Lite", slug: "tensorflow" },
+    { name: "Clerk", slug: "clerk" },
+    { name: "Stripe", slug: "stripe" },
+    { name: "Docker", slug: "docker" },
+    { name: "Git", slug: "git" },
+    { name: "GitHub Actions", slug: "githubactions" },
+    { name: "GitHub", slug: "github" },
+  ] satisfies StackItem[],
 
   work: [
     {
