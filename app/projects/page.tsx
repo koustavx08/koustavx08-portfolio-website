@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   const [lead, ...rest] = DATA.projects
   return (
     <>
-      <Section title="Projects" note="Things I've built and shipped. Open any row for the details.">
+      <Section title="Projects" note="things i built and actually shipped. tap a row for details :)">
         <ProjectFaceOut project={lead} />
       </Section>
       <div className="mt-8">

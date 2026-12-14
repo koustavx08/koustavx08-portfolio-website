@@ -81,7 +81,7 @@ export async function OssContributions() {
   return (
     <Section
       title="Open source"
-      note={`${merged} merged · ${open} open across ${repos.length} projects I don't maintain. Live from GitHub.`}
+      note={`${merged} merged · ${open} open across ${repos.length} projects i don't maintain. live from github :)`}
     >
       <ul className="space-y-6">
         {repos.map((repo) => (

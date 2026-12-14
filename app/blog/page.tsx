@@ -15,10 +15,10 @@ export default async function BlogPage() {
   const posts = await getPosts(DATA.handle)
 
   return (
-    <Section title="Blog" note="What I write on Medium. New posts show up here on their own.">
+    <Section title="Blog" note="thoughts, mostly on web3 and building things. fresh from medium :)">
       {posts.length === 0 ? (
         <p className="text-[15px] text-muted-foreground">
-          Couldn&apos;t reach Medium right now. Read everything on{" "}
+          couldn&apos;t reach medium right now :( read everything on{" "}
           <a href={`https://medium.com/@${DATA.handle}`} className="font-medium text-foreground underline underline-offset-[3px]">
             medium.com/@{DATA.handle}
           </a>

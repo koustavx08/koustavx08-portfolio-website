@@ -19,7 +19,7 @@ const rowMeta = "shrink-0 text-[13px] tabular-nums text-muted-foreground"
 export default function ExperiencePage() {
   return (
     <>
-      <Section title="Work" note="Roles, newest first. Open one for what I did there.">
+      <Section title="Work" note="newest first. tap one to see what i actually did there ;)">
         <WorkList roles={work} open={2} />
       </Section>
 

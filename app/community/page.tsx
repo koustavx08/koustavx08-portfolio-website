@@ -23,7 +23,7 @@ const rowMeta = "shrink-0 text-[13px] tabular-nums text-muted-foreground"
 export default function CommunityPage() {
   return (
     <>
-      <Section title="Community" note="Organising, mentoring, and running events in Kolkata and beyond.">
+      <Section title="Community" note="organising, building and running events in kolkata and beyond ^_^">
         <ul className="-mx-3 space-y-1">
           {leadership.map((role) => {
             const body = (
@@ -82,7 +82,7 @@ export default function CommunityPage() {
         </ul>
       </Section>
 
-      <Section title="Wins" note="Hackathons, competitions, and things I wrote.">
+      <Section title="Wins" note="hackathons, competitions and a few happy accidents :)">
         <ul className="divide-y divide-border border-y border-border">
           {achievements.map((a) => (
             <li key={a.title} className="py-3.5">

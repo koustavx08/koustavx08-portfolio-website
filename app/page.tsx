@@ -57,24 +57,24 @@ export default function Home() {
 
       <Wire />
 
-      <Section title="Right now" note="Live from GitHub.">
+      <Section title="Right now" note="live from github, yes i actually commit ;)">
         <GithubGraph />
       </Section>
 
-      <Section title="Stack" note="What I reach for when building.">
+      <Section title="Stack" note="the usual suspects.">
         <StackWall />
       </Section>
 
       <Wire />
 
-      <Section title="Selected work" note="The one I'd show you first.">
+      <Section title="Selected work" note="the one i'd show you first :)">
         <ProjectFaceOut project={DATA.projects[0]} />
         <Link href="/projects" className={moreLink}>
           All {DATA.projects.length} projects <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </Section>
 
-      <Section title="Lately" note="Where I've been building.">
+      <Section title="Lately" note="where i've been building lately.">
         <ul className="space-y-3">
           {recentRoles.map((role) => (
             <li key={`${role.company}-${role.title}`} className="flex items-baseline justify-between gap-4 text-[15px]">
@@ -95,7 +95,7 @@ export default function Home() {
 
       <Wire />
 
-      <Section title="Kind words">
+      <Section title="Kind words" note="people said nice things. i'm not crying, you are :')">
         <div className="space-y-8">
           {testimonials.map((t) => (
             <figure key={t.name}>

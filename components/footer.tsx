@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="mx-auto max-w-2xl px-5 pb-12">
       <Wire />
       <div className="mt-8 flex flex-col items-center gap-3 text-center text-sm text-muted-foreground">
-        <p>Thanks for stopping by.</p>
+        <p>thanks for stopping by :)</p>
         <ul className="flex items-center gap-1">
           {socials.map((s) => (
             <li key={s.name}>
