@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Globe, Instagram, Package } from "lucide-react"
+import { Github, Linkedin, Mail, Globe, Instagram, Package, FolderOpen } from "lucide-react"
 import type {
   NavItem,
   SocialLink,
@@ -231,6 +231,11 @@ export const DATA = {
       technologies: ["TypeScript", "React Native", "Expo", "TFLite", "Gemini API", "Express", "MongoDB", "Actian VectorAI"],
       links: [
         { type: "Source", href: "https://github.com/casualGamer-dev/autolayout.ai", icon: Github },
+        {
+          type: "Resources",
+          href: "https://drive.google.com/drive/folders/14tjteouI98n2k5p34VqaihSA0F56VSsp?usp=drive_link",
+          icon: FolderOpen,
+        },
       ],
     },
     {

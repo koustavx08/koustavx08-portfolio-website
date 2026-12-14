@@ -30,7 +30,7 @@ export interface WorkExperience extends DateRange {
 }
 
 export interface ProjectLink {
-  type: "Website" | "Source" | "npm"
+  type: "Website" | "Source" | "npm" | "Resources"
   href: string
   icon: LucideIcon
 }
