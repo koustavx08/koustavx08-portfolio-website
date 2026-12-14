@@ -16,24 +16,6 @@ function describe(code: number): { label: string; rain: boolean; cloud: boolean 
   return { label: "cloudy", rain: false, cloud: true }
 }
 
-type Phase = "night" | "dawn" | "day" | "dusk"
-
-// Kolkata sky by hour, top to horizon. The header shows the real sky over the city right now.
-const SKIES: Record<Phase, { stops: [string, string, string]; wire: string; wireOpacity: number; ink: string }> = {
-  night: { stops: ["#0b0e1c", "#141a30", "#232842"], wire: "#9a9284", wireOpacity: 0.4, ink: "#ece6da" },
-  dawn: { stops: ["#1f2547", "#5d4a6b", "#c98f6e"], wire: "#0e0d12", wireOpacity: 0.85, ink: "#ece6da" },
-  day: { stops: ["#8fa6b8", "#c2c6c0", "#e3cf9f"], wire: "#0e0d12", wireOpacity: 0.8, ink: "#1c1a17" },
-  dusk: { stops: ["#1b1f3a", "#4a3552", "#b0614e"], wire: "#0e0d12", wireOpacity: 0.85, ink: "#ece6da" },
-}
-
-function kolkataPhase(): Phase {
-  const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()))
-  if (h >= 20 || h < 5) return "night"
-  if (h < 7) return "dawn"
-  if (h < 16) return "day"
-  return "dusk"
-}
-
 async function getWeather() {
   try {
     const res = await fetch(
@@ -69,15 +51,13 @@ const ROOFS = (() => {
   return parts.join(" ")
 })()
 
-/** Sky over Kolkata at the current hour, strung with tram catenary, fading through the rooftops into the page. */
-function Sky({ phase, rain, cloud }: { phase: Phase; rain: boolean; cloud: boolean }) {
-  const sky = SKIES[phase]
+/** Sky over Kolkata (night or day with the theme), strung with tram catenary, fading through the rooftops into the page. */
+function Sky({ rain, cloud }: { rain: boolean; cloud: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[212px] overflow-hidden" aria-hidden>
-      <div
-        className="absolute inset-0"
-        style={{ background: `linear-gradient(to bottom, ${sky.stops[0]}, ${sky.stops[1]} 45%, ${sky.stops[2]} 80%)` }}
-      />
+      {/* night sky in the dark theme, hazy Kolkata day in the light theme */}
+      <div className="absolute inset-0 hidden bg-[linear-gradient(to_bottom,#0b0e1c,#141a30_45%,#232842_80%)] dark:block" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#8fa6b8,#c2c6c0_45%,#e3cf9f_80%)] dark:hidden" />
       {cloud && <div className="absolute inset-0 bg-[#6b6a70] opacity-25 mix-blend-multiply" />}
 
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 212" preserveAspectRatio="xMidYMin slice">
@@ -91,7 +71,12 @@ function Sky({ phase, rain, cloud }: { phase: Phase; rain: boolean; cloud: boole
             ))}
           </g>
         )}
-        <g className="wire-sway" fill="none" stroke={sky.wire} strokeOpacity={sky.wireOpacity} strokeLinecap="round">
+        <g
+          className="wire-sway text-[#0e0d12] opacity-80 dark:text-[#9a9284] dark:opacity-40"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+        >
           {/* feeder wires */}
           <path d="M -20 62 Q 520 92 1080 66 T 1460 74" strokeWidth="0.8" />
           <path d="M -20 74 Q 400 98 900 80 T 1460 68" strokeWidth="0.7" />
@@ -126,11 +111,10 @@ const controlClass =
 
 export async function SiteHeader() {
   const weather = await getWeather()
-  const phase = kolkataPhase()
 
   return (
     <header className="relative">
-      <Sky phase={phase} rain={!!weather?.rain} cloud={!!weather?.cloud} />
+      <Sky rain={!!weather?.rain} cloud={!!weather?.cloud} />
 
       <div className="absolute top-3 right-3 z-10 flex gap-2 sm:top-4 sm:right-5">
         <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open resume (PDF)" title="Resume" className={controlClass}>
@@ -140,7 +124,7 @@ export async function SiteHeader() {
       </div>
 
       <div className="relative mx-auto max-w-2xl px-5">
-        <p className="flex min-h-8 flex-wrap items-center gap-x-2 pt-3 pr-24 text-[13px] tabular-nums sm:pt-4 sm:pr-0" style={{ color: SKIES[phase].ink }}>
+        <p className="flex min-h-8 flex-wrap items-center gap-x-2 pt-3 pr-24 text-[13px] tabular-nums sm:pt-4 sm:pr-0">
           <span className="inline-flex items-center gap-1.5">
             <span className="live-dot size-1.5 rounded-full bg-primary" aria-hidden />
             Kolkata
@@ -166,8 +150,7 @@ export async function SiteHeader() {
             priority
             className="size-16 shrink-0 rounded-full bg-card object-cover ring-2 ring-background [image-rendering:pixelated]"
           />
-          {/* sits on the sky, so it takes the sky's ink rather than the page's */}
-          <div className="min-w-0" style={{ color: SKIES[phase].ink }}>
+          <div className="min-w-0">
             <h1 className="text-xl font-semibold tracking-[-0.02em]">{DATA.name}</h1>
             <p className="text-sm">
               <span className="font-medium">@{DATA.handle}</span> <span className="opacity-75">· {DATA.headline}</span>
