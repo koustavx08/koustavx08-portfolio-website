@@ -128,6 +128,30 @@
   animation: rain-fall 0.6s linear infinite;
 }
 
+/* Contribution graph: cells pop in column by column the first time the graph
+   scrolls into view; a few active days twinkle. Visible by default without JS. */
+@keyframes cell-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cell-twinkle {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.45) saturate(1.2); }
+}
+[data-armed="true"] .cell {
+  opacity: 0;
+  transform: scale(0);
+}
+.cell-twinkle {
+  animation: cell-twinkle 7s ease-in-out infinite;
+}
+[data-play="true"] .cell {
+  animation: cell-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-play="true"] .cell-twinkle {
+  animation: cell-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both, cell-twinkle 7s ease-in-out infinite;
+}
+
 details > summary {
   list-style: none;
 }
