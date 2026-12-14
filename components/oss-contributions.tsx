@@ -5,6 +5,8 @@ import { DATA } from "@/data/resume"
 // ponytail: a star floor is what separates real open-source projects from friends' hackathon repos.
 // Lower it to show smaller projects; set GITHUB_TOKEN if the unauthenticated rate limit (60/h) ever bites.
 const MIN_STARS = 100
+// Orgs or repos shown whatever their stars ("owner/" for a whole org, "owner/repo" for one repo).
+const ALWAYS_SHOW = ["Zone-Infinity/"]
 
 type PR = { title: string; url: string; number: number; merged: boolean; date: string }
 type Repo = { name: string; url: string; stars: number; prs: PR[] }
@@ -61,7 +63,10 @@ async function getContributions(): Promise<Repo[]> {
       return repo && { name, url: repo.html_url, stars: repo.stargazers_count, prs: list }
     }),
   )
-  return repos.filter((r): r is Repo => !!r && r.stars >= MIN_STARS).sort((a, b) => b.stars - a.stars)
+  const listed = (name: string) => ALWAYS_SHOW.some((a) => (a.endsWith("/") ? name.startsWith(a) : name === a))
+  return repos
+    .filter((r): r is Repo => !!r && (r.stars >= MIN_STARS || listed(r.name)))
+    .sort((a, b) => b.stars - a.stars)
 }
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
