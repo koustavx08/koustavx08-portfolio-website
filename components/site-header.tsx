@@ -1,40 +1,19 @@
 import Image from "next/image"
-import { Download, FileText, Mail } from "lucide-react"
+import { FileText } from "lucide-react"
 import { LiveClock } from "@/components/live-clock"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { TabNav } from "@/components/tab-nav"
 import { DATA } from "@/data/resume"
 
-type Phase = "night" | "dawn" | "day" | "dusk"
-
-// Kolkata sky by hour, top → horizon. The header always shows the real sky over the city.
-const SKIES: Record<Phase, { stops: [string, string, string]; wire: string; wireOpacity: number; ink: string; chip: string }> = {
-  night: { stops: ["#0b0e1c", "#141a30", "#232842"], wire: "#9a9284", wireOpacity: 0.4, ink: "#ece6da", chip: "rgb(255 255 255 / 0.08)" },
-  dawn: { stops: ["#1f2547", "#5d4a6b", "#c98f6e"], wire: "#0e0d12", wireOpacity: 0.85, ink: "#ece6da", chip: "rgb(255 255 255 / 0.1)" },
-  day: { stops: ["#8fa6b8", "#c2c6c0", "#e3cf9f"], wire: "#0e0d12", wireOpacity: 0.8, ink: "#1c1a17", chip: "rgb(255 255 255 / 0.4)" },
-  dusk: { stops: ["#1b1f3a", "#4a3552", "#b0614e"], wire: "#0e0d12", wireOpacity: 0.85, ink: "#ece6da", chip: "rgb(255 255 255 / 0.1)" },
-}
-
 // WMO weather codes → short words (https://open-meteo.com/en/docs)
-function describe(code: number): { label: string; rain: boolean; cloud: boolean } {
-  if (code === 0) return { label: "clear", rain: false, cloud: false }
-  if (code <= 2) return { label: "partly cloudy", rain: false, cloud: true }
-  if (code === 3) return { label: "overcast", rain: false, cloud: true }
-  if (code === 45 || code === 48) return { label: "hazy", rain: false, cloud: true }
-  if (code >= 95) return { label: "thunderstorm", rain: true, cloud: true }
-  if (code >= 51) return { label: "rain", rain: true, cloud: true }
-  return { label: "cloudy", rain: false, cloud: true }
-}
-
-function kolkataHour(): number {
-  return Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()))
-}
-
-function phaseFor(hour: number): Phase {
-  if (hour >= 20 || hour < 5) return "night"
-  if (hour < 7) return "dawn"
-  if (hour < 16) return "day"
-  return "dusk"
+function describe(code: number): { label: string; rain: boolean } {
+  if (code === 0) return { label: "clear", rain: false }
+  if (code <= 2) return { label: "partly cloudy", rain: false }
+  if (code === 3) return { label: "overcast", rain: false }
+  if (code === 45 || code === 48) return { label: "hazy", rain: false }
+  if (code >= 95) return { label: "thunderstorm", rain: true }
+  if (code >= 51) return { label: "rain", rain: true }
+  return { label: "cloudy", rain: false }
 }
 
 async function getWeather() {
@@ -51,141 +30,166 @@ async function getWeather() {
   }
 }
 
-// Rooftop line of old north-Kolkata houses: flat roofs, water tanks, the odd parapet.
-// Deterministic so server and client agree.
+// Everything below is deterministic so server and client agree.
+const STARS = Array.from({ length: 90 }, (_, i) => ({
+  x: (i * 157 + 31) % 1440,
+  y: (i * 71 + 13) % 190,
+  r: i % 9 === 0 ? 1.4 : i % 3 === 0 ? 1 : 0.7,
+  o: 0.25 + ((i * 37) % 60) / 100,
+  twinkle: i % 7 === 0,
+}))
+
+const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 1440, y: (i * 53) % 260, len: 14 + (i % 4) * 4 }))
+
+// Old north-Kolkata rooftops: flat roofs, water tanks, antenna poles. Drawn in the page colour, so the
+// city rises out of the ground and the sky fades down into it.
 const ROOFS = (() => {
   const parts: string[] = []
   let x = -20
   let i = 0
   while (x < 1460) {
     const w = 46 + ((i * 37) % 70)
-    const top = 150 + ((i * 29) % 26)
-    parts.push(`M${x} 200 V${top} H${x + w} V200 Z`)
-    if (i % 3 === 0) parts.push(`M${x + 10} ${top} v-9 h16 v9 Z`) // water tank
-    if (i % 4 === 1) parts.push(`M${x + w - 6} ${top} v-22 h2 v22 Z`) // antenna pole
+    const top = 214 + ((i * 29) % 22)
+    parts.push(`M${x} 260 V${top} H${x + w} V260 Z`)
+    if (i % 3 === 0) parts.push(`M${x + 10} ${top} v-8 h14 v8 Z`)
+    if (i % 4 === 1) parts.push(`M${x + w - 6} ${top} v-18 h2 v18 Z`)
     x += w
     i++
   }
   return parts.join(" ")
 })()
 
-// Deterministic rain streaks, so server and client agree.
-const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 1440, y: (i * 53) % 220, len: 14 + (i % 4) * 4 }))
+// Tram catenary sagging across the sky.
+function Wires({ className }: { className: string }) {
+  return (
+    <g className={`wire-sway ${className}`} fill="none" stroke="currentColor" strokeLinecap="round">
+      <path d="M -20 86 Q 520 112 1080 90 T 1460 98" strokeWidth="0.7" />
+      <path d="M -20 104 Q 720 146 1460 104" strokeWidth="1.8" />
+      <path d="M -20 114 Q 720 156 1460 114" strokeWidth="1.2" />
+      {[0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82, 0.94].map((t) => {
+        const x = (1 - t) ** 2 * -20 + 2 * t * (1 - t) * 720 + t ** 2 * 1460
+        const y = 104 * (1 - t) ** 2 + 2 * t * (1 - t) * 146 + 104 * t ** 2
+        return <line key={t} x1={x} y1={y} x2={x} y2={y + 10} strokeWidth="0.7" />
+      })}
+      <path d="M 1210 70 L 1300 160" strokeWidth="0.8" />
+      <path d="M 140 70 L 60 160" strokeWidth="0.8" />
+    </g>
+  )
+}
+
+/** Sky over Kolkata: night with moon and stars in the dark theme, hazy day with sun in the light theme. */
+function Sky({ rain }: { rain: boolean }) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-[260px] overflow-hidden" aria-hidden>
+      {/* night */}
+      <div className="absolute inset-0 hidden bg-[linear-gradient(to_bottom,#070b1d,#0d1430_45%,#161a2e_75%,#161412)] dark:block" />
+      {/* day */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#7ea3c8,#a9c3da_45%,#d4dde2_75%,#e9e8e3)] dark:hidden" />
+
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <radialGradient id="moon-glow">
+            <stop offset="0" stopColor="#c9d4ff" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#c9d4ff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="sun-glow">
+            <stop offset="0" stopColor="#fff4d6" stopOpacity="0.9" />
+            <stop offset="0.35" stopColor="#ffe9b0" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#ffe9b0" stopOpacity="0" />
+          </radialGradient>
+          <mask id="crescent">
+            <rect width="1440" height="260" fill="white" />
+            <circle cx="792" cy="38" r="17" fill="black" />
+          </mask>
+        </defs>
+
+        {/* night: stars, crescent moon, lit wires */}
+        <g className="hidden dark:inline">
+          {STARS.map((s, i) => (
+            <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" opacity={s.o} className={s.twinkle ? "live-dot" : undefined} style={s.twinkle ? { animationDelay: `${(i % 5) * 0.6}s` } : undefined} />
+          ))}
+          <circle cx="780" cy="46" r="90" fill="url(#moon-glow)" />
+          <circle cx="780" cy="46" r="19" fill="#f4f1e6" mask="url(#crescent)" />
+          <Wires className="text-[#c8c3d8] opacity-30" />
+        </g>
+
+        {/* day: sun haze, silhouetted wires */}
+        <g className="dark:hidden">
+          <circle cx="1040" cy="30" r="150" fill="url(#sun-glow)" />
+          <circle cx="1040" cy="30" r="16" fill="#fffaf0" />
+          <Wires className="text-[#1c1a17] opacity-55" />
+        </g>
+
+        {rain && (
+          <g className="rain" stroke="#dfe6ee" strokeOpacity="0.3" strokeWidth="1">
+            {RAIN.map((r, i) => (
+              <line key={i} x1={r.x} y1={r.y - 260} x2={r.x - 4} y2={r.y - 260 + r.len} />
+            ))}
+            {RAIN.map((r, i) => (
+              <line key={`b${i}`} x1={r.x} y1={r.y} x2={r.x - 4} y2={r.y + r.len} />
+            ))}
+          </g>
+        )}
+
+        <path d={ROOFS} className="fill-background" />
+      </svg>
+
+      {/* soft landing into the page */}
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-background" />
+    </div>
+  )
+}
+
+const controlClass =
+  "grid size-8 place-items-center rounded-lg bg-foreground/85 text-background shadow-[0_2px_8px_-2px_rgb(0_0_0/0.4)] transition hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 export async function SiteHeader() {
   const weather = await getWeather()
-  const phase = phaseFor(kolkataHour())
-  const sky = SKIES[phase]
 
   return (
     <header className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[180px] overflow-hidden" aria-hidden>
-        <div
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(to bottom, ${sky.stops[0]}, ${sky.stops[1]} 55%, ${sky.stops[2]})` }}
-        />
-        {weather?.cloud && <div className="absolute inset-0 bg-[#6b6a70] opacity-25 mix-blend-multiply" />}
+      <Sky rain={!!weather?.rain} />
 
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
-          {weather?.rain && (
-            <g className="rain" stroke="#dfe6ee" strokeOpacity="0.28" strokeWidth="1">
-              {RAIN.map((r, i) => (
-                <line key={i} x1={r.x} y1={r.y - 220} x2={r.x - 4} y2={r.y - 220 + r.len} />
-              ))}
-              {RAIN.map((r, i) => (
-                <line key={`b${i}`} x1={r.x} y1={r.y} x2={r.x - 4} y2={r.y + r.len} />
-              ))}
-            </g>
-          )}
-          <g className="wire-sway" fill="none" stroke={sky.wire} strokeOpacity={sky.wireOpacity} strokeLinecap="round">
-            {/* feeder wires */}
-            <path d="M -20 62 Q 520 92 1080 66 T 1460 74" strokeWidth="0.8" />
-            <path d="M -20 74 Q 400 98 900 80 T 1460 68" strokeWidth="0.7" />
-            {/* the tram's contact wire pair, with droppers between */}
-            <path d="M -20 82 Q 720 124 1460 82" strokeWidth="2.6" />
-            <path d="M -20 94 Q 720 136 1460 94" strokeWidth="1.8" />
-            {[0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82, 0.94].map((t) => {
-              const x = (1 - t) ** 2 * -20 + 2 * t * (1 - t) * 720 + t ** 2 * 1460
-              const y = 82 * (1 - t) ** 2 + 2 * t * (1 - t) * 124 + 82 * t ** 2
-              return <line key={t} x1={x} y1={y} x2={x} y2={y + 12} strokeWidth="0.9" />
-            })}
-            {/* span wires out to poles past the edges */}
-            <path d="M 1200 52 L 1290 132" strokeWidth="1" />
-            <path d="M 150 52 L 70 134" strokeWidth="1" />
-          </g>
-          {/* trolley contact point: the one live thing in the sky, a crisp spark */}
-          <g className="live-dot" stroke="#f2c230" strokeWidth="1.4" strokeLinecap="round">
-            <circle cx="868" cy="102.2" r="2.6" fill="#f2c230" stroke="none" />
-            <path d="M868 94.5v-4M868 110v4M860.3 102.2h-4M875.7 102.2h4M862.6 96.8l-2.6-2.6M873.4 96.8l2.6-2.6" />
-          </g>
-          <path d={ROOFS} className="fill-[#26231f] dark:fill-background" />
-        </svg>
+      <div className="absolute top-3 right-3 z-10 flex gap-2 sm:top-4 sm:right-5">
+        <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open resume (PDF)" title="Resume" className={controlClass}>
+          <FileText className="size-4" aria-hidden />
+        </a>
+        <ThemeToggle className={controlClass} />
       </div>
 
       <div className="relative mx-auto max-w-2xl px-5">
-        <div className="flex items-center justify-between gap-3 pt-4 text-[13px]" style={{ color: sky.ink }}>
-          <p className="flex flex-wrap items-center gap-x-2 tabular-nums">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="live-dot size-1.5 rounded-full bg-[#f2c230]" aria-hidden />
-              Kolkata
-            </span>
-            {weather && (
-              <>
-                <span aria-hidden className="opacity-50">·</span>
-                <span>
-                  {weather.temp}°C, {weather.label}
-                </span>
-              </>
-            )}
-            <span aria-hidden className="opacity-50">·</span>
-            <LiveClock />
-          </p>
-          <div className="flex items-center gap-1.5">
-            <a
-              href={DATA.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open resume (PDF)"
-              title="Resume"
-              className="grid size-8 place-items-center rounded-lg transition-colors hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              style={{ background: sky.chip }}
-            >
-              <FileText className="size-4" aria-hidden />
-            </a>
-            <ThemeToggle style={{ background: sky.chip }} />
-          </div>
-        </div>
-
-        <Image
-          src={DATA.avatarUrl}
-          alt={DATA.name}
-          width={72}
-          height={72}
-          priority
-          className="mt-[96px] size-[72px] rounded-full border-4 border-background bg-card object-cover [image-rendering:pixelated]"
-        />
-        <h1 className="mt-3 text-2xl font-semibold tracking-[-0.025em]">{DATA.name}</h1>
-        <p className="mt-0.5 text-[15px] text-muted-foreground">
-          <span className="text-foreground">@{DATA.handle}</span> · {DATA.headline}
+        <p className="flex min-h-8 flex-wrap items-center gap-x-2 pt-3 pr-24 text-[13px] text-foreground/80 tabular-nums sm:pt-4 sm:pr-0">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="live-dot size-1.5 rounded-full bg-primary" aria-hidden />
+            Kolkata
+          </span>
+          {weather && (
+            <>
+              <span aria-hidden className="opacity-50">·</span>
+              <span>
+                {weather.temp}°C, {weather.label}
+              </span>
+            </>
+          )}
+          <span aria-hidden className="opacity-50">·</span>
+          <LiveClock />
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a
-            href={`mailto:${DATA.contact.email}`}
-            data-primary-action
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <Mail className="size-3.5" aria-hidden />
-            Email me
-          </a>
-          <a
-            href={DATA.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <Download className="size-3.5" aria-hidden />
-            Resume
-          </a>
+
+        <div className="mt-[88px] flex items-center gap-4 sm:mt-[96px]">
+          <Image
+            src={DATA.avatarUrl}
+            alt={DATA.name}
+            width={64}
+            height={64}
+            priority
+            className="size-16 shrink-0 rounded-full bg-card object-cover ring-2 ring-background [image-rendering:pixelated]"
+          />
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold tracking-[-0.02em]">{DATA.name}</h1>
+            <p className="text-sm text-muted-foreground">
+              <span className="text-foreground/90">@{DATA.handle}</span> · {DATA.headline}
+            </p>
+          </div>
         </div>
 
         <TabNav items={DATA.navbar} />

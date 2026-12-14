@@ -471,9 +471,9 @@
   ],
   "narrative": {
     "northStar": "Tram Wire Dusk",
-    "overview": "The site is a Kolkata evening seen from a rooftop. A full-bleed sky band crosses the top of every page, strung with sagging tram catenary and closed off by a silhouette of north-Kolkata roofs with their water tanks and antenna poles. The sky is tinted by the real hour in Kolkata (night, dawn, day, dusk), it rains when it rains there, and the wires sway once on load as if a tram just passed. Everything below that band is quiet: one narrow column of warm charcoal (or monsoon-washed paper in light theme), bone text, and a single enamel accent, taxi yellow.\n\nThe system is compact and personal rather than corporate. Headings are small and casual, sections are short, and proof (a live GitHub graph, a stack wall of real logos, the lead project, real roles) sits a scroll away from the name. Density is moderate: generous vertical rhythm between sections, tight internal spacing within them. Lists are hairline-ruled rows that open on demand, not grids of cards.\n\nConfirmed rejections: no centred hero with a big name and three buttons, and no starfield-and-moon night sky borrowed from the reference site. The sky is Kolkata's, not a generic night.",
+    "overview": "The site is the sky over Kolkata seen from a rooftop. A full-bleed sky band crosses the top of every page, strung with sagging tram catenary, and fades down into the page through a faint silhouette of north-Kolkata roofs with their water tanks and antenna poles. The dark theme shows a night sky with stars and a crescent moon; the light theme shows a hazy day sky with the sun. It rains when it rains there, and the wires sway once on load as if a tram just passed. Everything below that band is quiet: one narrow column of warm charcoal (or monsoon-washed paper in light theme), bone text, and a single enamel accent, taxi yellow.\n\nThe system is compact and personal rather than corporate. Headings are small and casual, sections are short, and proof (a live GitHub graph, a stack wall of real logos, the lead project, real roles) sits a scroll away from the name. Density is moderate: generous vertical rhythm between sections, tight internal spacing within them. Lists are hairline-ruled rows that open on demand, not grids of cards.\n\nConfirmed rejections: no centred hero with a big name and three buttons. The owner chose the reference site's night sky (stars, crescent moon, soft fade) for the header; the tram wires, rooftops and live Kolkata line keep it his own.",
     "keyCharacteristics": [
-      "One full-bleed scene (the sky band, 180px) and one 672px column; nothing else runs edge to edge.",
+      "One full-bleed scene (the sky band, 260px) and one 672px column; nothing else runs edge to edge.",
       "Taxi yellow is the only accent and means live, active or chosen.",
       "Flat: no shadows anywhere. Depth is a one-step tonal shift plus hairlines.",
       "Pills for everything you tap, 16px corners for containers, sagging wires for dividers.",
@@ -483,7 +483,7 @@
     "rules": [
       {
         "name": "The Taxi Rule",
-        "body": "Taxi yellow marks only what is live, active or chosen, plus the one \"Email me\" action in the header. It never decorates, never fills a section, never highlights a static stat. If you can't say what is live or chosen about it, it isn't yellow.",
+        "body": "Taxi yellow marks only what is live, active or chosen. It never decorates, never fills a section, never highlights a static stat. If you can't say what is live or chosen about it, it isn't yellow.",
         "section": "colors"
       },
       {
