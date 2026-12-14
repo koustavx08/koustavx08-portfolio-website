@@ -29,6 +29,7 @@ export const DATA = {
     { href: "/projects", label: "projects" },
     { href: "/experience", label: "experience" },
     { href: "/community", label: "community" },
+    { href: "/blog", label: "blog" },
   ] satisfies NavItem[],
 
   contact: {

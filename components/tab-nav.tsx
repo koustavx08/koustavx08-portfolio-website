@@ -3,16 +3,16 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
-import { Briefcase, FolderGit2, House, Users, type LucideIcon } from "lucide-react"
+import { Briefcase, FolderGit2, House, PenLine, Users, type LucideIcon } from "lucide-react"
 import type { NavItem } from "@/lib/types"
 
-const ICONS: Record<string, LucideIcon> = { "/": House, "/projects": FolderGit2, "/experience": Briefcase, "/community": Users }
+const ICONS: Record<string, LucideIcon> = { "/": House, "/projects": FolderGit2, "/experience": Briefcase, "/community": Users, "/blog": PenLine }
 
 export function TabNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname()
 
   return (
-    <nav aria-label="Main" className="-mx-2.5 mt-6 flex gap-0.5 overflow-x-auto sm:-mx-3 sm:gap-1">
+    <nav aria-label="Main" className="-mx-2 mt-6 flex overflow-x-auto [scrollbar-width:none] sm:-mx-3 sm:gap-1">
       {items.map((item) => {
         const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
         const Icon = ICONS[item.href]
@@ -21,7 +21,7 @@ export function TabNav({ items }: { items: NavItem[] }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[15px] transition-colors sm:px-3 focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1.5 text-sm transition-colors sm:px-3 sm:text-[15px] focus-visible:outline-2 focus-visible:outline-ring ${
               active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
             }`}
           >
