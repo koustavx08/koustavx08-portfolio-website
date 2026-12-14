@@ -344,6 +344,7 @@ export const DATA = {
     {
       title: "Organiser",
       organization: "Open Odyssey 2.0 (MLH Hacktoberfest)",
+      url: "https://open-odyssey.samarthtmsl.in/",
       start: "2025-10",
       end: "2025-10",
       description:
