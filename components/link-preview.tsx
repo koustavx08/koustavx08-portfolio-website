@@ -3,14 +3,22 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type PointerEvent } from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
+import { PREVIEWS } from "@/lib/previews"
 
 const W = 288 // card width, px
 const H = 196 // card height incl. caption, px
 
-// ponytail: screenshots come from Microlink's free tier (rate-limited per visitor IP, cached by Microlink).
-// Swap the URL here for a paid key or a self-hosted screenshot route if previews start failing.
+// must match slug() in scripts/previews.sh
+const slug = (url: string) =>
+  url.replace(/^https?:\/\//, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase()
+
+// Saved screenshot from `pnpm previews` when there is one (instant); otherwise a live Microlink shot.
+// ponytail: Microlink's free tier is slow on first hit and rate-limited per visitor IP; it only serves
+// links that appear at runtime (open-source repos). Re-run `pnpm previews` after adding links to data.
 const shot = (url: string) =>
-  `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800`
+  PREVIEWS.has(slug(url))
+    ? `/previews/${slug(url)}.webp`
+    : `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800`
 
 /** An external link that shows a live snapshot of the target site while hovered (mouse only; touch just follows the link). */
 export function LinkPreview({ href, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
