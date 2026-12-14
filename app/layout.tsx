@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header"
 import { Footer } from "@/components/footer"
 import { NowPlayingPill } from "@/components/now-playing-pill"
 import { DATA } from "@/data/resume"
+import "florii/styles.css"
 import "./globals.css"
 
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" })

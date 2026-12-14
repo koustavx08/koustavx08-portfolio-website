@@ -1,11 +1,13 @@
 import { Wire } from "@/components/section"
+import { CloverMeadow } from "@/components/clover-meadow"
 import { DATA } from "@/data/resume"
 
 const socials = Object.values(DATA.contact.social)
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-2xl px-5 pb-12">
+    <footer>
+      <div className="mx-auto max-w-2xl px-5 pb-6">
       <Wire />
       <div className="mt-8 flex flex-col items-center gap-3 text-center text-sm text-muted-foreground">
         <p>thanks for stopping by :)</p>
@@ -28,6 +30,8 @@ export function Footer() {
           © {new Date().getFullYear()} {DATA.name} · Kolkata
         </p>
       </div>
+      </div>
+      <CloverMeadow />
     </footer>
   )
 }

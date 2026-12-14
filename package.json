@@ -13,6 +13,7 @@
     "@vercel/analytics": "latest",
     "autoprefixer": "^10.4.20",
     "clsx": "^2.1.1",
+    "florii": "^0.1.2",
     "lucide-react": "^0.454.0",
     "motion": "latest",
     "next": "16.0.10",
