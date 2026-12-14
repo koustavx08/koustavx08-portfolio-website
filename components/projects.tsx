@@ -17,7 +17,7 @@ function Links({ project }: { project: Project }) {
           }`}
         >
           <link.icon className="size-3.5" aria-hidden />
-          {link.type === "Website" ? new URL(link.href).host.replace(/^www\./, "") : "Source"}
+          {link.type === "Website" ? new URL(link.href).host.replace(/^www\./, "") : link.type}
           <ArrowUpRight className="size-3.5 opacity-60" aria-hidden />
         </a>
       ))}
@@ -57,14 +57,14 @@ export function ProjectSpines({ projects }: { projects: Project[] }) {
     <ul className="divide-y divide-border border-y border-border">
       {projects.map((project) => (
         <li key={project.title}>
-          <details className="group">
+          <details name="projects" className="group">
             <summary className="flex cursor-pointer items-center gap-3 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <span className="font-medium">{project.title}</span>
               <span className="hidden min-w-0 flex-1 truncate text-[13px] text-muted-foreground sm:block">
                 {project.technologies.slice(0, 3).join(" · ")}
               </span>
               <ChevronDown
-                className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
                 aria-hidden
               />
             </summary>

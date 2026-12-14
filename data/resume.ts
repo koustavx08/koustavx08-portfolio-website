@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Globe, Instagram } from "lucide-react"
+import { Github, Linkedin, Mail, Globe, Instagram, Package } from "lucide-react"
 import type {
   NavItem,
   SocialLink,
@@ -195,6 +195,7 @@ export const DATA = {
       technologies: ["TypeScript", "Next.js", "Claude API", "Prisma", "SQLite", "Razorpay"],
       links: [
         { type: "Website", href: "https://recoverai-demo.vercel.app", icon: Globe },
+        { type: "npm", href: "https://www.npmjs.com/package/recoverai", icon: Package },
         { type: "Source", href: "https://github.com/koustavx08/recoverai", icon: Github },
       ],
     },

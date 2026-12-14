@@ -26,7 +26,7 @@ export function WorkList({ roles, open = 0 }: { roles: WorkExperience[]; open?: 
                 <p>{formatDuration(role.start, role.end)}</p>
               </div>
               <ChevronDown
-                className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
                 aria-hidden
               />
             </summary>
