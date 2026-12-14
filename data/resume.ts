@@ -170,6 +170,17 @@ export const DATA = {
 
   projects: [
     {
+      title: "RecoverAI",
+      description:
+        "AI-assisted revenue recovery for failed and abandoned payments: works out why each payment failed, picks a bounded recovery action, and verifies the result. Ships as a CLI (npx recoverai) and a Next.js merchant dashboard.",
+      technologies: ["TypeScript", "Next.js", "Claude API", "Prisma", "SQLite", "Razorpay"],
+      links: [
+        { type: "Website", href: "https://recoverai-demo.vercel.app", icon: Globe },
+        { type: "npm", href: "https://www.npmjs.com/package/recoverai", icon: Package },
+        { type: "Source", href: "https://github.com/koustavx08/recoverai", icon: Github },
+      ],
+    },
+    {
       title: "SynthaMint Platform",
       description: "AI-powered NFT minting platform transforming creative ideas into unique digital assets.",
       technologies: ["TypeScript", "Next.js", "IPFS", "Solidity"],
@@ -186,17 +197,6 @@ export const DATA = {
       links: [
         { type: "Website", href: "https://signal-bbzp.onrender.com/", icon: Globe },
         { type: "Source", href: "https://github.com/koustavx08/pnpm-signal", icon: Github },
-      ],
-    },
-    {
-      title: "RecoverAI",
-      description:
-        "AI-assisted revenue recovery for failed and abandoned payments: works out why each payment failed, picks a bounded recovery action, and verifies the result. Ships as a CLI (npx recoverai) and a Next.js merchant dashboard.",
-      technologies: ["TypeScript", "Next.js", "Claude API", "Prisma", "SQLite", "Razorpay"],
-      links: [
-        { type: "Website", href: "https://recoverai-demo.vercel.app", icon: Globe },
-        { type: "npm", href: "https://www.npmjs.com/package/recoverai", icon: Package },
-        { type: "Source", href: "https://github.com/koustavx08/recoverai", icon: Github },
       ],
     },
     {
