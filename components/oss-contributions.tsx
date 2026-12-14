@@ -2,11 +2,11 @@ import { GitMerge, GitPullRequest, Star } from "lucide-react"
 import { Section } from "@/components/section"
 import { DATA } from "@/data/resume"
 
-// ponytail: a star floor is what separates real open-source projects from friends' hackathon repos.
-// Lower it to show smaller projects; set GITHUB_TOKEN if the unauthenticated rate limit (60/h) ever bites.
-const MIN_STARS = 100
-// Orgs or repos shown whatever their stars ("owner/" for a whole org, "owner/repo" for one repo).
-const ALWAYS_SHOW = ["Zone-Infinity/"]
+// Any repo you don't own with at least one star counts as open source; your own repos and
+// zero-star repos never show. Refreshes every 15 min, so a new PR appears on its own.
+// ponytail: unauthenticated GitHub API (60 req/h per IP, shared on Vercel). Set GITHUB_TOKEN
+// (read-only, no scopes needed) in Vercel if the section ever goes missing.
+const MIN_STARS = 1
 
 type PR = { title: string; url: string; number: number; merged: boolean; date: string }
 type Repo = { name: string; url: string; stars: number; prs: PR[] }
@@ -18,7 +18,7 @@ async function gh<T>(path: string): Promise<T | null> {
         Accept: "application/vnd.github+json",
         ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
       },
-      next: { revalidate: 3600 },
+      next: { revalidate: 900 },
     })
     return res.ok ? ((await res.json()) as T) : null
   } catch {
@@ -63,10 +63,7 @@ async function getContributions(): Promise<Repo[]> {
       return repo && { name, url: repo.html_url, stars: repo.stargazers_count, prs: list }
     }),
   )
-  const listed = (name: string) => ALWAYS_SHOW.some((a) => (a.endsWith("/") ? name.startsWith(a) : name === a))
-  return repos
-    .filter((r): r is Repo => !!r && (r.stars >= MIN_STARS || listed(r.name)))
-    .sort((a, b) => b.stars - a.stars)
+  return repos.filter((r): r is Repo => !!r && r.stars >= MIN_STARS).sort((a, b) => b.stars - a.stars)
 }
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
