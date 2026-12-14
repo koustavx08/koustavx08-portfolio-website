@@ -2,7 +2,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Section, Wire, chipClass, linkClass } from "@/components/section"
 import { GithubGraph } from "@/components/github-graph"
-import { NowPlaying } from "@/components/now-playing"
 import { StackWall } from "@/components/stack-wall"
 import { ProjectFaceOut } from "@/components/projects"
 import { ContactSection } from "@/components/contact-section"
@@ -59,10 +58,7 @@ export default function Home() {
       <Wire />
 
       <Section title="Right now" note="Live from GitHub.">
-        <div className="space-y-4">
-          <GithubGraph />
-          <NowPlaying />
-        </div>
+        <GithubGraph />
       </Section>
 
       <Section title="Stack" note="What I reach for when building.">

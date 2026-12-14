@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "next-themes"
 import { SiteHeader } from "@/components/site-header"
 import { Footer } from "@/components/footer"
+import { NowPlaying } from "@/components/now-playing"
 import { DATA } from "@/data/resume"
 import "./globals.css"
 
@@ -73,6 +74,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <NowPlaying />
         </ThemeProvider>
         <Analytics />
       </body>
