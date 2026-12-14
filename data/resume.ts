@@ -354,6 +354,7 @@ export const DATA = {
     {
       title: "Organiser",
       organization: "EDUC-A-THON 2.0",
+      url: "https://educathon.samarthtmsl.in/",
       start: "2025-04",
       end: "2025-04",
       description:
