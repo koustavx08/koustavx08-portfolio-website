@@ -3,16 +3,16 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
-import { Briefcase, FolderGit2, House, type LucideIcon } from "lucide-react"
+import { Briefcase, FolderGit2, House, Users, type LucideIcon } from "lucide-react"
 import type { NavItem } from "@/lib/types"
 
-const ICONS: Record<string, LucideIcon> = { "/": House, "/projects": FolderGit2, "/experience": Briefcase }
+const ICONS: Record<string, LucideIcon> = { "/": House, "/projects": FolderGit2, "/experience": Briefcase, "/community": Users }
 
 export function TabNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname()
 
   return (
-    <nav aria-label="Main" className="-mx-3 mt-6 flex gap-1 overflow-x-auto">
+    <nav aria-label="Main" className="-mx-2.5 mt-6 flex gap-0.5 overflow-x-auto sm:-mx-3 sm:gap-1">
       {items.map((item) => {
         const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
         const Icon = ICONS[item.href]
@@ -21,7 +21,7 @@ export function TabNav({ items }: { items: NavItem[] }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-ring ${
+            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[15px] transition-colors sm:px-3 focus-visible:outline-2 focus-visible:outline-ring ${
               active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -32,7 +32,7 @@ export function TabNav({ items }: { items: NavItem[] }) {
                 transition={{ type: "spring", bounce: 0.15, duration: 0.45 }}
               />
             )}
-            {Icon && <Icon className={`relative size-4 ${active ? "text-taxi-ink" : ""}`} aria-hidden />}
+            {Icon && <Icon className={`relative hidden size-4 sm:block ${active ? "text-taxi-ink" : ""}`} aria-hidden />}
             <span className="relative">{item.label}</span>
           </Link>
         )
