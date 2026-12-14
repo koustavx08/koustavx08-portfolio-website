@@ -10,7 +10,35 @@ const LEVELS: Record<string, Day["level"]> = {
   FOURTH_QUARTILE: 4,
 }
 
-// GitHub's own calendar (same numbers as the profile, private contributions included).
+// The calendar exactly as github.com shows it on the profile (same total, same days, private
+// contributions included when the profile shows them). The GraphQL API buckets some days by UTC,
+// so its total drifts a few contributions from the profile.
+// ponytail: parses GitHub's public calendar HTML; if GitHub changes the markup this returns null
+// and the GraphQL and scraper fallbacks take over.
+async function fromProfile(): Promise<{ total: number; days: Day[] } | null> {
+  const res = await fetch(`https://github.com/users/${DATA.handle}/contributions`, {
+    headers: { "User-Agent": "Mozilla/5.0 (portfolio contribution graph)" },
+    next: { revalidate: 900 },
+  })
+  if (!res.ok) return null
+  const html = await res.text()
+  const total = Number(html.match(/([\d,]+)\s*contributions?\s*in the last year/)?.[1].replace(/,/g, ""))
+  const counts = new Map<string, number>()
+  for (const [, id, text] of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+    counts.set(id, Number(text.match(/^\s*(\d+)/)?.[1] ?? 0))
+  }
+  const days: Day[] = []
+  for (const [cell] of html.matchAll(/<td[^>]*data-date="[^"]+"[^>]*>/g)) {
+    const date = cell.match(/data-date="([^"]+)"/)![1]
+    const id = cell.match(/id="([^"]+)"/)?.[1] ?? ""
+    const level = Number(cell.match(/data-level="(\d)"/)?.[1] ?? 0) as Day["level"]
+    days.push({ date, count: counts.get(id) ?? 0, level })
+  }
+  if (!total || days.length < 300) return null
+  return { total, days: days.sort((x, y) => x.date.localeCompare(y.date)) }
+}
+
+// GitHub's GraphQL calendar (private contributions included; totals can drift a few from the profile).
 // Needs GITHUB_TOKEN; without it, falls back to the public scraper, which lags behind.
 async function fromGitHub(token: string): Promise<{ total: number; days: Day[] } | null> {
   const res = await fetch("https://api.github.com/graphql", {
@@ -44,7 +72,7 @@ async function fromScraper(): Promise<{ total: number; days: Day[] } | null> {
 async function getContributions(): Promise<{ total: number; days: Day[] } | null> {
   try {
     const token = process.env.GITHUB_TOKEN
-    return (token && (await fromGitHub(token))) || (await fromScraper())
+    return (await fromProfile()) || (token && (await fromGitHub(token))) || (await fromScraper())
   } catch {
     return null
   }
@@ -66,7 +94,7 @@ export async function GithubGraph() {
           <Github className="size-4" aria-hidden />@{DATA.handle}
         </a>
         <span className="text-muted-foreground tabular-nums">
-          {data.total.toLocaleString("en-IN")} contributions in the last year
+          {data.total.toLocaleString("en-US")} contributions in the last year
         </span>
       </div>
       <ContributionGrid days={data.days} total={data.total} />
