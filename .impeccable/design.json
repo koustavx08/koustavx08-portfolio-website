@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:00:00Z",
+  "title": "Design System: Koustav Singh Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "taxi-yellow": {
+        "role": "primary",
+        "displayName": "Taxi Yellow",
+        "canonical": "#f2c230",
+        "cssVar": "--primary",
+        "tonalRamp": [
+          "#150800",
+          "#3c1d00",
+          "#633700",
+          "#855800",
+          "#a87a00",
+          "#ca9f0e",
+          "#e2c680",
+          "#f7eed8"
+        ]
+      },
+      "taxi-ink": {
+        "role": "primary",
+        "displayName": "Taxi Ink",
+        "canonical": "#6b4d00",
+        "cssVar": "--taxi-ink (light; resolves to #f2c230 in dark)",
+        "tonalRamp": [
+          "#120900",
+          "#352100",
+          "#593c00",
+          "#7a5c18",
+          "#9d7d3e",
+          "#bfa167",
+          "#dbc7a2",
+          "#f4eee2"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Warm Charcoal",
+        "canonical": "#161412",
+        "cssVar": "--background (dark)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#44413f",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cac9c7",
+          "#efeeee"
+        ]
+      },
+      "charcoal-card": {
+        "role": "neutral",
+        "displayName": "Charcoal Card",
+        "canonical": "#1e1c19",
+        "cssVar": "--card (dark)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423e",
+          "#63615d",
+          "#84827e",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "charcoal-raised": {
+        "role": "neutral",
+        "displayName": "Charcoal Raised",
+        "canonical": "#26231f",
+        "cssVar": "--muted / --accent / --secondary (dark)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272522",
+          "#45413d",
+          "#64615c",
+          "#85827d",
+          "#a8a4a0",
+          "#cbc9c5",
+          "#efeeed"
+        ]
+      },
+      "charcoal-hairline": {
+        "role": "neutral",
+        "displayName": "Charcoal Hairline",
+        "canonical": "#2e2a25",
+        "cssVar": "--border / --input (dark)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#65605b",
+          "#86817b",
+          "#a9a49e",
+          "#ccc8c5",
+          "#efeeed"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#ece6da",
+        "cssVar": "--foreground (dark)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28251e",
+          "#464138",
+          "#666156",
+          "#878277",
+          "#aaa49a",
+          "#ccc9c2",
+          "#efeeec"
+        ]
+      },
+      "bone-muted": {
+        "role": "neutral",
+        "displayName": "Bone Muted",
+        "canonical": "#a39b8e",
+        "cssVar": "--muted-foreground (dark)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#29241d",
+          "#484136",
+          "#686054",
+          "#898175",
+          "#aba498",
+          "#cdc8c0",
+          "#f0eeeb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Monsoon Paper",
+        "canonical": "#e9e8e3",
+        "cssVar": "--background (light)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423e",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "paper-card": {
+        "role": "neutral",
+        "displayName": "Paper Card",
+        "canonical": "#e0dfd8",
+        "cssVar": "--card (light)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262521",
+          "#43423c",
+          "#62615b",
+          "#83827c",
+          "#a6a59f",
+          "#cac9c5",
+          "#efeeed"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Paper Raised",
+        "canonical": "#dcdad2",
+        "cssVar": "--muted / --accent / --secondary (light)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423c",
+          "#63615a",
+          "#84827b",
+          "#a7a59e",
+          "#cac9c4",
+          "#efeeed"
+        ]
+      },
+      "paper-hairline": {
+        "role": "neutral",
+        "displayName": "Paper Hairline",
+        "canonical": "#cbc9c0",
+        "cssVar": "--border / --input (light)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262520",
+          "#44423b",
+          "#636159",
+          "#84827a",
+          "#a7a59d",
+          "#cac9c4",
+          "#efeeed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1a17",
+        "cssVar": "--foreground (light), --primary-foreground",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423e",
+          "#63615d",
+          "#84827e",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#54514a",
+        "cssVar": "--muted-foreground (light)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#64615a",
+          "#85827a",
+          "#a8a59d",
+          "#cbc9c4",
+          "#efeeed"
+        ]
+      },
+      "signal-red": {
+        "role": "error",
+        "displayName": "Signal Red",
+        "canonical": "#b3261e",
+        "cssVar": "--destructive (light)",
+        "tonalRamp": [
+          "#200000",
+          "#550000",
+          "#880000",
+          "#b0221b",
+          "#d84c3f",
+          "#fa7768",
+          "#ffafa2",
+          "#ffe7e2"
+        ]
+      },
+      "signal-red-dark": {
+        "role": "error",
+        "displayName": "Signal Red (dark)",
+        "canonical": "#f2867c",
+        "cssVar": "--destructive (dark)",
+        "tonalRamp": [
+          "#1c0202",
+          "#4b0507",
+          "#7a1717",
+          "#9f3c36",
+          "#c65e56",
+          "#e8857c",
+          "#f9b6ae",
+          "#ffe8e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the header and the lead project's title. Never larger; the sky does the shouting."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Small, casual section headings, optionally followed by a one-line muted note."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row titles: role, project, win, degree."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, descriptions, testimonials, role bullets; capped at 60-64ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Section notes, chip and button labels, captions, form labels."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, durations, locations, tech lists, the header instrument line. Tabular numerals."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "The 'now' badge on a current role."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "wire-sway",
+        "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1) both, once on load",
+        "purpose": "The catenary settles as if a tram just passed. The only load animation."
+      },
+      {
+        "name": "live-pulse",
+        "value": "2.4s ease-in-out infinite, opacity 1 to 0.35",
+        "purpose": "The live dot and the trolley spark. The only thing allowed to pulse."
+      },
+      {
+        "name": "rain-fall",
+        "value": "0.6s linear infinite",
+        "purpose": "Rain streaks in the sky, only when it is raining in Kolkata."
+      },
+      {
+        "name": "tab-indicator",
+        "value": "spring, bounce 0.15, duration 0.45s (shared layout)",
+        "purpose": "Active-tab pill slides between tabs."
+      },
+      {
+        "name": "color-transition",
+        "value": "Tailwind default transition-colors (150ms cubic-bezier(0.4, 0, 0.2, 1))",
+        "purpose": "Hover fills and text color changes; chevron rotation on disclosure rows."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms, one iteration",
+        "purpose": "prefers-reduced-motion flattens everything, including the sway."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ],
+    "layout": {
+      "column": "672px",
+      "gutter": "20px",
+      "skyBandHeight": "180px",
+      "avatar": "72px, 96px below the instrument line, 4px page-colored ring"
+    },
+    "skyPhases": [
+      {
+        "name": "night",
+        "hours": "20:00-05:00",
+        "stops": [
+          "#0b0e1c",
+          "#141a30",
+          "#232842"
+        ],
+        "wire": "#9a9284 @ 0.4",
+        "ink": "#ece6da",
+        "chip": "rgb(255 255 255 / 0.08)"
+      },
+      {
+        "name": "dawn",
+        "hours": "05:00-07:00",
+        "stops": [
+          "#1f2547",
+          "#5d4a6b",
+          "#c98f6e"
+        ],
+        "wire": "#0e0d12 @ 0.85",
+        "ink": "#ece6da",
+        "chip": "rgb(255 255 255 / 0.1)"
+      },
+      {
+        "name": "day",
+        "hours": "07:00-16:00",
+        "stops": [
+          "#8fa6b8",
+          "#c2c6c0",
+          "#e3cf9f"
+        ],
+        "wire": "#0e0d12 @ 0.8",
+        "ink": "#1c1a17",
+        "chip": "rgb(255 255 255 / 0.4)"
+      },
+      {
+        "name": "dusk",
+        "hours": "16:00-20:00",
+        "stops": [
+          "#1b1f3a",
+          "#4a3552",
+          "#b0614e"
+        ],
+        "wire": "#0e0d12 @ 0.85",
+        "ink": "#ece6da",
+        "chip": "rgb(255 255 255 / 0.1)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Taxi-yellow pill. Used once: 'Email me' in the header.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email me</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; background: var(--primary, #f2c230); color: var(--primary-foreground, #1c1a17); padding: 6px 14px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { filter: brightness(1.05); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; }"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Foreground-filled pill: form submit and a project's live-site link.",
+      "html": "<button class=\"ds-btn-solid\" type=\"button\">Send message</button>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 9999px; background: var(--foreground, #1c1a17); color: var(--background, #e9e8e3); padding: 8px 20px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-solid:hover { opacity: 0.9; } .ds-btn-solid:disabled { opacity: 0.6; } .ds-btn-solid:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline pill for secondary actions: Resume, Source, Send another message.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Resume</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border, #cbc9c0); border-radius: 9999px; background: transparent; color: var(--foreground, #1c1a17); padding: 6px 14px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: var(--accent, #dcdad2); } .ds-btn-outline:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; }"
+    },
+    {
+      "name": "Link Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Card-filled hairline pill for social links and the stack wall.",
+      "html": "<a class=\"ds-chip\" href=\"#\">GitHub</a>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border, #cbc9c0); border-radius: 9999px; background: var(--card, #e0dfd8); color: var(--foreground, #1c1a17); padding: 4px 12px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-chip:hover { background: var(--accent, #dcdad2); } .ds-chip:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; }"
+    },
+    {
+      "name": "Live Badge",
+      "kind": "chip",
+      "refersTo": "badge-live",
+      "description": "Marks a role that is current. Yellow tint, taxi-ink label, pulsing dot.",
+      "html": "<span class=\"ds-badge-live\"><span class=\"ds-badge-live__dot\"></span>now</span>",
+      "css": ".ds-badge-live { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; background: rgb(242 194 48 / 0.15); color: var(--taxi-ink, #6b4d00); padding: 2px 8px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 500; } .ds-badge-live__dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--primary, #f2c230); animation: ds-live-pulse 2.4s ease-in-out infinite; } @keyframes ds-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: reduce) { .ds-badge-live__dot { animation: none; } }"
+    },
+    {
+      "name": "Tab Nav",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Three pill tabs; the active one carries a yellow-tinted pill with a yellow hairline ring.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab ds-tab--active\" aria-current=\"page\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>home</a><a class=\"ds-tab\" href=\"#\">projects</a><a class=\"ds-tab\" href=\"#\">experience</a></nav>",
+      "css": ".ds-tabs { display: flex; gap: 4px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-tab { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 6px 12px; font-size: 15px; color: var(--muted-foreground, #54514a); text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab:hover { color: var(--foreground, #1c1a17); } .ds-tab:focus-visible { outline: 2px solid var(--ring, #6b4d00); } .ds-tab--active { font-weight: 500; color: var(--foreground, #1c1a17); background: rgb(242 194 48 / 0.15); box-shadow: inset 0 0 0 1px rgb(242 194 48 / 0.4); } .ds-tab--active svg { color: var(--taxi-ink, #6b4d00); }"
+    },
+    {
+      "name": "Project Face-out Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The lead project, turned face-out: the one card on the page.",
+      "html": "<article class=\"ds-faceout\"><h3 class=\"ds-faceout__title\">Project title</h3><p class=\"ds-faceout__desc\">One or two sentences on what it does and what it was built with.</p><ul class=\"ds-faceout__tech\"><li>Next.js</li><li>TypeScript</li><li>Solidity</li></ul></article>",
+      "css": ".ds-faceout { border: 1px solid var(--border, #cbc9c0); border-radius: 16px; background: var(--card, #e0dfd8); color: var(--card-foreground, #1c1a17); padding: 20px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } @media (min-width: 640px) { .ds-faceout { padding: 24px; } } .ds-faceout__title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.333; letter-spacing: -0.025em; } .ds-faceout__desc { margin: 8px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.625; color: var(--muted-foreground, #54514a); } .ds-faceout__tech { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted-foreground, #54514a); }"
+    },
+    {
+      "name": "Spine Row",
+      "kind": "custom",
+      "refersTo": "spine-row",
+      "description": "Hairline-ruled disclosure row for projects and roles; chevron rotates when open.",
+      "html": "<details class=\"ds-spine\"><summary><span class=\"ds-spine__title\">Project title</span><span class=\"ds-spine__meta\">React · Node · MongoDB</span><svg class=\"ds-spine__chev\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p class=\"ds-spine__body\">Details open on attention.</p></details>",
+      "css": ".ds-spine { border-top: 1px solid var(--border, #cbc9c0); border-bottom: 1px solid var(--border, #cbc9c0); font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: var(--foreground, #1c1a17); } .ds-spine summary { display: flex; align-items: center; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; } .ds-spine summary::-webkit-details-marker { display: none; } .ds-spine summary:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; } .ds-spine__title { font-weight: 500; } .ds-spine__meta { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--muted-foreground, #54514a); } .ds-spine__chev { margin-left: auto; flex-shrink: 0; color: var(--muted-foreground, #54514a); transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-spine[open] .ds-spine__chev { transform: rotate(180deg); } .ds-spine__body { margin: 0; padding-bottom: 20px; max-width: 62ch; font-size: 15px; line-height: 1.625; color: var(--muted-foreground, #54514a); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Card-filled field with 16px corners, taxi-ink caret, ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"your@email.com\"></label>",
+      "css": ".ds-field { display: block; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-field__label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted-foreground, #54514a); } .ds-input { width: 100%; border: 1px solid var(--input, #cbc9c0); border-radius: 16px; background: var(--card, #e0dfd8); color: var(--foreground, #1c1a17); caret-color: var(--taxi-ink, #6b4d00); padding: 10px 14px; font: inherit; font-size: 15px; } .ds-input::placeholder { color: var(--muted-foreground, #54514a); opacity: 0.7; } .ds-input:focus { outline: none; box-shadow: 0 0 0 2px var(--ring, #6b4d00); } .ds-input[aria-invalid=\"true\"] { border-color: var(--destructive, #b3261e); }"
+    },
+    {
+      "name": "Wire Divider",
+      "kind": "custom",
+      "refersTo": "wire",
+      "description": "A short sagging hairline, the tram wire, separating section groups.",
+      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 112 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 2 Q56 13 111 2\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\"/></svg>",
+      "css": ".ds-wire { display: block; width: 112px; height: 12px; margin: 48px auto 0; color: var(--muted-foreground, #54514a); opacity: 0.4; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tram Wire Dusk",
+    "overview": "The site is a Kolkata evening seen from a rooftop. A full-bleed sky band crosses the top of every page, strung with sagging tram catenary and closed off by a silhouette of north-Kolkata roofs with their water tanks and antenna poles. The sky is tinted by the real hour in Kolkata (night, dawn, day, dusk), it rains when it rains there, and the wires sway once on load as if a tram just passed. Everything below that band is quiet: one narrow column of warm charcoal (or monsoon-washed paper in light theme), bone text, and a single enamel accent, taxi yellow.\n\nThe system is compact and personal rather than corporate. Headings are small and casual, sections are short, and proof (a live GitHub graph, a stack wall of real logos, the lead project, real roles) sits a scroll away from the name. Density is moderate: generous vertical rhythm between sections, tight internal spacing within them. Lists are hairline-ruled rows that open on demand, not grids of cards.\n\nConfirmed rejections: no centred hero with a big name and three buttons, and no starfield-and-moon night sky borrowed from the reference site. The sky is Kolkata's, not a generic night.",
+    "keyCharacteristics": [
+      "One full-bleed scene (the sky band, 180px) and one 672px column; nothing else runs edge to edge.",
+      "Taxi yellow is the only accent and means live, active or chosen.",
+      "Flat: no shadows anywhere. Depth is a one-step tonal shift plus hairlines.",
+      "Pills for everything you tap, 16px corners for containers, sagging wires for dividers.",
+      "Live values snap; only the live dot pulses; the wires sway once.",
+      "Every live widget renders nothing when its data is missing, never an empty box."
+    ],
+    "rules": [
+      {
+        "name": "The Taxi Rule",
+        "body": "Taxi yellow marks only what is live, active or chosen, plus the one \"Email me\" action in the header. It never decorates, never fills a section, never highlights a static stat. If you can't say what is live or chosen about it, it isn't yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Taxi-Ink Rule",
+        "body": "Yellow never sets text on paper. Accent-colored text and icons use taxi-ink, which holds 4.5:1 on the light ground and becomes plain yellow in dark theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Ground Rule",
+        "body": "No pure black, pure white or cool grey. Every neutral is a warm charcoal, bone or paper value from the token set.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "One typeface. Hierarchy comes from four size steps (24 / 18 / 15 / 13px) and three weights (600 / 500 / 400), never from a second face or from all-caps labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Snap Numerals Rule",
+        "body": "Every number that changes or lines up (time, temperature, dates, durations, contribution counts, phone number) is set in tabular numerals, so values snap in place instead of jittering.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Column Rule",
+        "body": "Only the sky goes edge to edge. Every section, list and card lives inside the 672px column.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "Surfaces never cast shadows, at rest or on hover. Hover changes fill or text color; it never lifts.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-and-Wire Rule",
+        "body": "Tap targets are pills, containers are 16px, and separation is a hairline or a sagging wire. No square buttons, no boxed sections.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep taxi yellow (#f2c230) to live, active or chosen states, plus the one header \"Email me\" action.",
+      "Do use taxi-ink (#6b4d00 on paper) for any accent-colored text or icon in light theme.",
+      "Do set dates, times, durations and counts in tabular numerals.",
+      "Do separate section groups with the sagging Wire and list rows with 1px hairlines.",
+      "Do make every tappable chip, tab and button a full pill, and every container 16px.",
+      "Do keep motion to the grammar: one wire sway on load, the sliding tab indicator, the pulsing live dot, and values that snap. Everything flattens under prefers-reduced-motion.",
+      "Do let a live widget disappear entirely when its data is unavailable."
+    ],
+    "donts": [
+      "Don't add box-shadows or hover lifts; the system is flat.",
+      "Don't introduce a second accent hue, cool greys, pure black or pure white.",
+      "Don't use yellow to decorate or to highlight static facts.",
+      "Don't add a starfield or moon to the sky, or swap the Kolkata scene for a generic night.",
+      "Don't open a page with a centred hero, big name and three buttons.",
+      "Don't add a second typeface or all-caps labels above headings.",
+      "Don't run anything but the sky band full-bleed."
+    ]
+  }
+}
