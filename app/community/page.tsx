@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
 import { Section } from "@/components/section"
+import { LinkPreview } from "@/components/link-preview"
 import { DATA } from "@/data/resume"
 import { parseDateLabel, formatDateRange } from "@/lib/date"
 
@@ -66,14 +67,12 @@ export default function CommunityPage() {
             return (
               <li key={`${role.organization}-${role.title}-${role.start}`}>
                 {role.url ? (
-                  <a
+                  <LinkPreview
                     href={role.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="group block rounded-xl px-3 py-3 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     {body}
-                  </a>
+                  </LinkPreview>
                 ) : (
                   <div className="px-3 py-3">{body}</div>
                 )}

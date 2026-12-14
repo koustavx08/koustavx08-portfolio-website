@@ -1,15 +1,14 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import type { Project } from "@/lib/types"
+import { LinkPreview } from "@/components/link-preview"
 
 function Links({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
       {project.links.map((link) => (
-        <a
+        <LinkPreview
           key={link.href}
           href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
             link.type === "Website"
               ? "bg-foreground text-background hover:opacity-90"
@@ -19,7 +18,7 @@ function Links({ project }: { project: Project }) {
           <link.icon className="size-3.5" aria-hidden />
           {link.type === "Website" ? new URL(link.href).host.replace(/^www\./, "") : link.type}
           <ArrowUpRight className="size-3.5 opacity-60" aria-hidden />
-        </a>
+        </LinkPreview>
       ))}
     </div>
   )

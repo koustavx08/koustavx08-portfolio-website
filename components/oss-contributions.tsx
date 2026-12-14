@@ -1,5 +1,6 @@
 import { GitMerge, GitPullRequest, Star } from "lucide-react"
 import { Section } from "@/components/section"
+import { LinkPreview } from "@/components/link-preview"
 import { DATA } from "@/data/resume"
 
 // Any repo you don't own with at least one star counts as open source; your own repos and
@@ -86,9 +87,9 @@ export async function OssContributions() {
         {repos.map((repo) => (
           <li key={repo.name}>
             <div className="flex items-baseline justify-between gap-3">
-              <a href={repo.url} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate font-medium hover:text-taxi-ink">
+              <LinkPreview href={repo.url} className="min-w-0 truncate font-medium hover:text-taxi-ink">
                 {repo.name}
-              </a>
+              </LinkPreview>
               <span className="inline-flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
                 <Star className="size-3.5" aria-hidden />
                 {compact.format(repo.stars)}
