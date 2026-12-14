@@ -326,22 +326,6 @@ export const DATA = {
       description: "Organizing React.js meetups, workshops, and community events for frontend developers in Kolkata.",
     },
     {
-      title: "Mentor",
-      organization: "GirlScript Summer of Code",
-      start: "2025-07",
-      end: "2026-01",
-      description:
-        "Mentored students in full-stack web development: open-source collaboration, PR quality, issue resolution, and code review.",
-    },
-    {
-      title: "Mentor",
-      organization: "Open Source Connect",
-      start: "2025-08",
-      end: "2025-12",
-      description:
-        "Mentored early-career developers on Git and GitHub workflows, individual and group mentoring, and collaborative coding practices.",
-    },
-    {
       title: "Organiser",
       organization: "Open Odyssey 2.0 (MLH Hacktoberfest)",
       url: "https://open-odyssey.samarthtmsl.in/",
@@ -360,15 +344,6 @@ export const DATA = {
       description:
         "Organised a national-level hackathon with 1,400+ participants: logistics, outreach, and a 9-hour innovation sprint for 20 finalist teams.",
       highlights: ["1,400+ Participants"],
-    },
-    {
-      title: "Mentor",
-      organization: "Open Source Connect & GSSoC",
-      start: "2025-07",
-      end: "2026-01",
-      description:
-        "Mentored 50+ developers across full-stack, AI/ML, and Web3 stacks, with architectural guidance on scalability and clean API design.",
-      highlights: ["50+ Mentees Guided"],
     },
   ] satisfies LeadershipRole[],
 
