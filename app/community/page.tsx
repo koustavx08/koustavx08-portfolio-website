@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ArrowUpRight } from "lucide-react"
 import { Section } from "@/components/section"
 import { DATA } from "@/data/resume"
 import { parseDateLabel, formatDateRange } from "@/lib/date"
@@ -22,34 +23,63 @@ export default function CommunityPage() {
   return (
     <>
       <Section title="Community" note="Organising, mentoring, and running events in Kolkata and beyond.">
-        <ul className="space-y-5">
-          {leadership.map((role) => (
-            <li key={`${role.organization}-${role.title}-${role.start}`}>
-              <div className="flex items-baseline justify-between gap-4">
-                <p className="min-w-0 text-[15px]">
-                  <span className="font-medium">{role.title}</span>{" "}
-                  <span className="text-muted-foreground">at {role.organization}</span>
-                </p>
-                {role.start && role.end && (
-                  <span className={rowMeta}>
-                    {role.start === role.end ? formatDateRange(role.start, role.end).split(" – ")[0] : formatDateRange(role.start, role.end)}
-                  </span>
+        <ul className="-mx-3 space-y-1">
+          {leadership.map((role) => {
+            const body = (
+              <>
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="min-w-0 text-[15px]">
+                    <span className="font-medium">{role.title}</span>{" "}
+                    <span className="text-muted-foreground">
+                      at{" "}
+                      <span className={role.url ? "text-foreground underline decoration-border underline-offset-[3px] transition-colors group-hover:decoration-taxi-ink" : ""}>
+                        {role.organization}
+                      </span>
+                    </span>
+                    {role.url && (
+                      <ArrowUpRight
+                        className="ml-1 inline size-3.5 -translate-y-px text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-taxi-ink"
+                        aria-hidden
+                      />
+                    )}
+                  </p>
+                  {role.start && role.end && (
+                    <span className={rowMeta}>
+                      {role.start === role.end ? formatDateRange(role.start, role.end).split(" – ")[0] : formatDateRange(role.start, role.end)}
+                    </span>
+                  )}
+                </div>
+                {role.description && (
+                  <p className="mt-1 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">{role.description}</p>
                 )}
-              </div>
-              {role.description && (
-                <p className="mt-1 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">{role.description}</p>
-              )}
-              {role.highlights && (
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {role.highlights.map((h) => (
-                    <li key={h} className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-foreground tabular-nums">
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
+                {role.highlights && (
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {role.highlights.map((h) => (
+                      <li key={h} className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-foreground tabular-nums">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )
+            return (
+              <li key={`${role.organization}-${role.title}-${role.start}`}>
+                {role.url ? (
+                  <a
+                    href={role.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-xl px-3 py-3 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className="px-3 py-3">{body}</div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </Section>
 

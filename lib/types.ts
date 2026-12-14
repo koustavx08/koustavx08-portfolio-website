@@ -53,6 +53,8 @@ export interface EducationEntry extends DateRange {
 export interface LeadershipRole extends Partial<DateRange> {
   title: string
   organization: string
+  /** the community's own page; makes the row a link */
+  url?: string
   description?: string
   highlights?: string[]
 }

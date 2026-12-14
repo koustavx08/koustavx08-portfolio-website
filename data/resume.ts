@@ -286,6 +286,7 @@ export const DATA = {
     {
       title: "Lead Organiser & PR/Outreach Lead",
       organization: "CalTech Circle",
+      url: "https://instagram.com/caltechcircle",
       start: "2026-03",
       end: "Present",
       description:
@@ -294,6 +295,7 @@ export const DATA = {
     {
       title: "Miro Meetups Ambassador (APAC)",
       organization: "Miro",
+      url: "https://miro.com",
       start: "2026-03",
       end: "2026-07",
       description: "Organized meetups in Kolkata; community building and partnerships with local tech organizations.",
@@ -301,6 +303,7 @@ export const DATA = {
     {
       title: "Core Team Member",
       organization: "DropoutHacks",
+      url: "https://dropouthacks.tech",
       start: "2026-01",
       end: "Present",
       description: "Hackathon organization, sponsor outreach, event planning, and community coordination for 3,000+ participants.",
@@ -309,6 +312,7 @@ export const DATA = {
     {
       title: "Core Team Member",
       organization: "Machine Learning Kolkata",
+      url: "https://www.linkedin.com/company/mlkolkata/",
       start: "2025-12",
       end: "Present",
       description: "Community building, organizing ML workshops, study groups, and hackathons for ML enthusiasts in Kolkata.",
@@ -316,6 +320,7 @@ export const DATA = {
     {
       title: "Core Team Member",
       organization: "React Kolkata",
+      url: "https://www.linkedin.com/showcase/react-kolkata/",
       start: "2025-11",
       end: "Present",
       description: "Organizing React.js meetups, workshops, and community events for frontend developers in Kolkata.",
