@@ -20,7 +20,7 @@ export const DATA = {
   headline: "Full-Stack Software Engineer & Web3 Developer",
   description: "Building scalable, user-centric web & AI products that actually ship.",
   summary:
-    "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI. As Technical Team Lead at Blobly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",
+    "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI. As Co-founder of akipoly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",
   avatarUrl: "/profile-pixelated.png",
   resumeUrl: "/resume.pdf",
 
@@ -98,17 +98,14 @@ export const DATA = {
 
   work: [
     {
-      title: "Technical Team Lead",
-      company: "Blobly",
-      location: "Kolkata, India (Part-time, Remote)",
-      start: "2026-06",
+      title: "Co-founder & CFE",
+      company: "akipoly",
+      location: "Kolkata, India (Remote)",
+      start: "2026-11",
       end: "Present",
       bullets: [
-        "Leading technical development and implementation of software solutions, focused on scalable applications and developer-facing products",
-        "Collaborating with engineering teams on system design, architecture, feature development and technical problem solving",
-        "Driving features across the full development lifecycle: planning, implementation, testing, debugging and deployment",
-        "Working with modern APIs, databases, version control and development workflows to build reliable, maintainable software",
-        "Contributing to technical decision-making and product discussions while improving development practices and engineering efficiency",
+        "Co-leading product development, technical strategy, team execution, partnerships and community growth",
+        "Building and shipping the product while strengthening the developer ecosystem around it",
       ],
     },
     {
@@ -271,6 +268,15 @@ export const DATA = {
   ] satisfies EducationEntry[],
 
   leadership: [
+    {
+      title: "Lead Organiser",
+      organization: "EDUC-A-THON '27",
+      url: "https://educathon.samarthtmsl.in/",
+      start: "2026-12",
+      end: "Present",
+      description:
+        "Leading the planning, strategy and execution of EDUC-A-THON '27, a 36-hour student-led hackathon festival in Kolkata bringing together developers, designers, innovators and tech enthusiasts.",
+    },
     {
       title: "Technical Co Head",
       organization: "Samarth TMSL",

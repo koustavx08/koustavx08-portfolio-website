@@ -16,7 +16,7 @@ A personal portfolio for Koustav Singh, a full-stack and Web3 engineer and stude
 
 ## Positioning
 
-Someone who both ships production software (Technical Team Lead at Blobly, full-stack work at Modelsuite.ai, AI and backend internships) and leads developer communities in Kolkata (CalTech Circle, DropoutHacks, React Kolkata, Machine Learning Kolkata, GSSoC mentoring), with hackathon wins to back it. Builder and organiser at once, rooted in Kolkata.
+Someone who both ships production software (co-founder of akipoly, full-stack work at Modelsuite.ai, AI and backend internships) and leads developer communities in Kolkata (CalTech Circle, DropoutHacks, React Kolkata, Machine Learning Kolkata, GSSoC mentoring), with hackathon wins to back it. Builder and organiser at once, rooted in Kolkata.
 
 ## Operating Context
 
