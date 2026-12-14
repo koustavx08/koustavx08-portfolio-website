@@ -148,7 +148,7 @@ export async function SiteHeader() {
             width={64}
             height={64}
             priority
-            className="size-16 shrink-0 rounded-full bg-card object-cover ring-2 ring-background [image-rendering:pixelated]"
+            className="size-16 shrink-0 rounded-full bg-card object-cover ring-2 ring-background"
           />
           <div className="min-w-0">
             <h1 className="text-xl font-semibold tracking-[-0.02em]">{DATA.name}</h1>

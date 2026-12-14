@@ -32,7 +32,7 @@ Visitors arrive from a resume link, LinkedIn, GitHub, or event networking, often
 
 ## Brand Commitments
 
-- Name: Koustav Singh, handle `koustavx08`. Pixelated profile avatar at `public/profile-pixelated.png` is his current identity mark.
+- Name: Koustav Singh, handle `koustavx08`. His GitHub avatar (an illustrated portrait) is his current identity mark; the site loads it from GitHub.
 - Reference the owner made binding: the feel of https://subham12r.dev/ (a compact single column, sky header, tab nav, small casual headings, link chips, live widgets), executed with his own identity, palette and header scene. It must read as his site, not a copy.
 
 ## Evidence on Hand
