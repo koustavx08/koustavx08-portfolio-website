@@ -1,29 +1,32 @@
+import { Wire } from "@/components/section"
 import { DATA } from "@/data/resume"
 
 const socials = Object.values(DATA.contact.social)
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 px-4 py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} {DATA.name}. All rights reserved.
-        </p>
-
-        <div className="flex items-center gap-3">
-          {socials.map((social) => (
-            <a
-              key={social.name}
-              href={social.url}
-              target={social.url.startsWith("http") ? "_blank" : undefined}
-              rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label={social.name}
-            >
-              <social.icon className="size-4" aria-hidden />
-            </a>
+    <footer className="mx-auto max-w-2xl px-5 pb-12">
+      <Wire />
+      <div className="mt-8 flex flex-col items-center gap-3 text-center text-sm text-muted-foreground">
+        <p>Thanks for stopping by.</p>
+        <ul className="flex items-center gap-1">
+          {socials.map((s) => (
+            <li key={s.name}>
+              <a
+                href={s.url}
+                target={s.url.startsWith("http") ? "_blank" : undefined}
+                rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label={s.name}
+                className="grid size-9 place-items-center rounded-full transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <s.icon className="size-4" aria-hidden />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className="text-xs">
+          © {new Date().getFullYear()} {DATA.name} · Kolkata
+        </p>
       </div>
     </footer>
   )

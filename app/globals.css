@@ -3,70 +3,60 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tram Wire Dusk. Ground: monsoon-washed paper (light) / warm charcoal (dark).
+   Taxi yellow is the only accent, reserved for live, active or chosen. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.15 0.01 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.01 260);
-  --card-elevated: oklch(0.98 0.005 260);
-  --primary: oklch(0.55 0.2 250);
-  --primary-foreground: oklch(0.98 0.005 260);
-  --secondary: oklch(0.96 0.005 260);
-  --secondary-foreground: oklch(0.2 0.01 260);
-  --muted: oklch(0.96 0.005 260);
-  --muted-foreground: oklch(0.48 0.01 260);
-  --accent: oklch(0.96 0.005 260);
-  --accent-foreground: oklch(0.2 0.01 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0.005 260);
-  --border: oklch(0.9 0.005 260);
-  --input: oklch(0.9 0.005 260);
-  --ring: oklch(0.55 0.2 250);
+  --background: #e9e8e3;
+  --foreground: #1c1a17;
+  --card: #e0dfd8;
+  --card-foreground: #1c1a17;
+  --primary: #f2c230;
+  --primary-foreground: #1c1a17;
+  --secondary: #dcdad2;
+  --secondary-foreground: #1c1a17;
+  --muted: #dcdad2;
+  --muted-foreground: #54514a;
+  --accent: #dcdad2;
+  --accent-foreground: #1c1a17;
+  --destructive: #b3261e;
+  --destructive-foreground: #e9e8e3;
+  --border: #cbc9c0;
+  --input: #cbc9c0;
+  --ring: #6b4d00;
+  /* taxi yellow as text needs a darker cut on paper to hold 4.5:1 */
+  --taxi-ink: #6b4d00;
   --radius: 0.75rem;
-
-  /* Neumorphic elevation, light theme: soft dark drop + light top-left lift */
-  --shadow-neo-sm: 2px 2px 5px oklch(0.15 0.01 260 / 0.07), -2px -2px 5px oklch(1 0 0 / 0.7);
-  --shadow-neo: 4px 4px 10px oklch(0.15 0.01 260 / 0.09), -4px -4px 10px oklch(1 0 0 / 0.8);
-  --shadow-neo-soft: 6px 6px 16px oklch(0.15 0.01 260 / 0.07), -6px -6px 16px oklch(1 0 0 / 0.75);
-  --shadow-neo-inset: inset 2px 2px 5px oklch(0.15 0.01 260 / 0.08), inset -2px -2px 5px oklch(1 0 0 / 0.65);
 }
 
 .dark {
-  --background: oklch(0.12 0.01 260);
-  --foreground: oklch(0.95 0.01 260);
-  --card: oklch(0.15 0.01 260);
-  --card-foreground: oklch(0.95 0.01 260);
-  --card-elevated: oklch(0.18 0.01 260);
-  --primary: oklch(0.65 0.2 250);
-  --primary-foreground: oklch(0.12 0.01 260);
-  --secondary: oklch(0.22 0.01 260);
-  --secondary-foreground: oklch(0.95 0.01 260);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0.01 260);
-  --accent: oklch(0.22 0.01 260);
-  --accent-foreground: oklch(0.95 0.01 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.95 0.01 260);
-  --border: oklch(0.25 0.01 260);
-  --input: oklch(0.22 0.01 260);
-  --ring: oklch(0.65 0.2 250);
-
-  /* Dark theme has no light source to bounce, so the "lift" is a faint lighten */
-  --shadow-neo-sm: 2px 2px 5px oklch(0 0 0 / 0.4), -2px -2px 5px oklch(1 0 0 / 0.03);
-  --shadow-neo: 4px 4px 10px oklch(0 0 0 / 0.45), -4px -4px 10px oklch(1 0 0 / 0.04);
-  --shadow-neo-soft: 6px 6px 16px oklch(0 0 0 / 0.4), -6px -6px 16px oklch(1 0 0 / 0.035);
-  --shadow-neo-inset: inset 2px 2px 5px oklch(0 0 0 / 0.45), inset -2px -2px 5px oklch(1 0 0 / 0.03);
+  --background: #161412;
+  --foreground: #ece6da;
+  --card: #1e1c19;
+  --card-foreground: #ece6da;
+  --primary: #f2c230;
+  --primary-foreground: #1c1a17;
+  --secondary: #26231f;
+  --secondary-foreground: #ece6da;
+  --muted: #26231f;
+  --muted-foreground: #a39b8e;
+  --accent: #26231f;
+  --accent-foreground: #ece6da;
+  --destructive: #f2867c;
+  --destructive-foreground: #161412;
+  --border: #2e2a25;
+  --input: #2e2a25;
+  --ring: #f2c230;
+  --taxi-ink: #f2c230;
 }
 
 @theme inline {
   /* next/font emits a hashed family name, so these must read the variable
      app/layout.tsx sets — a literal "Inter" here silently falls back to system-ui. */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-card-elevated: var(--card-elevated);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -84,10 +74,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --shadow-neo-sm: var(--shadow-neo-sm);
-  --shadow-neo: var(--shadow-neo);
-  --shadow-neo-soft: var(--shadow-neo-soft);
-  --shadow-neo-inset: var(--shadow-neo-inset);
+  --color-taxi-ink: var(--taxi-ink);
 }
 
 @layer base {
@@ -101,7 +88,51 @@
   }
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--border) var(--background);
   }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+/* Live dot: the one thing that is allowed to pulse. */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+/* Catenary sways once on load, like a tram just passed. */
+@keyframes wire-sway {
+  0% { transform: translateY(-6px) skewX(-1.2deg); }
+  40% { transform: translateY(3px) skewX(0.6deg); }
+  70% { transform: translateY(-1px) skewX(-0.2deg); }
+  100% { transform: none; }
+}
+.wire-sway {
+  transform-origin: 50% 0;
+  animation: wire-sway 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rain-fall {
+  from { transform: translateY(-40%); }
+  to { transform: translateY(0); }
+}
+.rain {
+  animation: rain-fall 0.6s linear infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

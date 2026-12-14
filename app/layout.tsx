@@ -1,13 +1,14 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
+import { Schibsted_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "next-themes"
-import { FloatingDockNav } from "@/components/floating-dock-nav"
+import { SiteHeader } from "@/components/site-header"
+import { Footer } from "@/components/footer"
 import { DATA } from "@/data/resume"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -45,8 +46,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0f" },
+    { media: "(prefers-color-scheme: light)", color: "#e9e8e3" },
+    { media: "(prefers-color-scheme: dark)", color: "#161412" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -59,7 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${schibsted.variable} font-sans antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -67,8 +68,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <FloatingDockNav />
-          {children}
+          <SiteHeader />
+          <main id="main-content" className="mx-auto max-w-2xl px-5">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
         <Analytics />
       </body>
