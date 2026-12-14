@@ -111,19 +111,6 @@ export const DATA = {
       ],
     },
     {
-      title: "Technical Co Head",
-      company: "Samarth TMSL",
-      location: "Kolkata, India",
-      start: "2026-06",
-      end: "Present",
-      bullets: [
-        "Leading technical initiatives and overseeing development of student-focused platforms",
-        "Mentoring the web development team and driving technical projects",
-        "Collaborating with cross-functional teams and delivering scalable solutions",
-        "Streamlining development workflows and supporting community events through technology",
-      ],
-    },
-    {
       title: "Full Stack Developer",
       company: "Modelsuite.ai",
       location: "Rüsselsheim, Germany (Remote)",
@@ -283,6 +270,15 @@ export const DATA = {
   ] satisfies EducationEntry[],
 
   leadership: [
+    {
+      title: "Technical Co Head",
+      organization: "Samarth TMSL",
+      url: "https://samarthtmsl.in",
+      start: "2026-06",
+      end: "Present",
+      description:
+        "Leading technical initiatives and mentoring the web development team: student-focused platforms, streamlined development workflows, and the tech behind community events.",
+    },
     {
       title: "Community Manager",
       organization: "CalTech Circle",
