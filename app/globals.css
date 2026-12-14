@@ -83,12 +83,21 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* the whole site speaks in small letters; what you type into a form keeps its case */
+    text-transform: lowercase;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   html {
     scroll-behavior: smooth;
     scrollbar-color: var(--border) var(--background);
+  }
+  button {
+    text-transform: inherit;
+  }
+  input,
+  textarea {
+    text-transform: none;
   }
   ::selection {
     background: var(--primary);
