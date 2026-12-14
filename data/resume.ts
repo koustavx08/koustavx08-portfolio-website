@@ -100,6 +100,7 @@ export const DATA = {
     {
       title: "Co-founder & CFE",
       company: "akipoly",
+      url: "https://akipoly.xyz",
       location: "Kolkata, India (Remote)",
       start: "2026-11",
       end: "Present",

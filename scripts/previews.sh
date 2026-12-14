@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates the hover-preview screenshots for every external link in data/resume.ts
-# (projects, community), so previews load from /previews instead of a live screenshot API.
+# (work, projects, community), so previews load from /previews instead of a live screenshot API.
 # Run after adding or changing links:  pnpm previews   (needs Chrome or Edge, and ffmpeg)
 # Screenshots come from your local browser in headless mode, so there is no API quota.
 # Links without a saved screenshot still fall back to Microlink at hover time. FORCE=1 re-shoots all.
@@ -38,7 +38,7 @@ shoot() {
 export -f slug shoot
 export out browser
 
-awk '/projects: \[/{f=1} f' data/resume.ts \
+awk '/work: \[/{f=1} f' data/resume.ts \
   | grep -oE '(href|url): "https?://[^"]+"' | cut -d'"' -f2 | sort -u \
   | grep -vE 'npmjs\.com' \
   | xargs -P 4 -I{} bash -c 'shoot "$@"' _ {}

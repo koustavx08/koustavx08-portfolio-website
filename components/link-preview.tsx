@@ -40,7 +40,16 @@ export function LinkPreview({ href, children, ...rest }: AnchorHTMLAttributes<HT
 
   return (
     <>
-      <a href={href} target="_blank" rel="noopener noreferrer" onPointerEnter={open} onPointerLeave={() => setAt(null)} {...rest}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onPointerEnter={open}
+        onPointerLeave={() => setAt(null)}
+        // inside a <summary> (work list), opening the link shouldn't also toggle the row
+        onClick={(e) => e.stopPropagation()}
+        {...rest}
+      >
         {children}
       </a>
       {mounted &&

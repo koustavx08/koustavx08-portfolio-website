@@ -1,5 +1,6 @@
-import { ChevronDown } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
 import type { WorkExperience } from "@/lib/types"
+import { LinkPreview } from "@/components/link-preview"
 import { formatDateRange, formatDuration } from "@/lib/date"
 
 export function WorkList({ roles, open = 0 }: { roles: WorkExperience[]; open?: number }) {
@@ -11,7 +12,18 @@ export function WorkList({ roles, open = 0 }: { roles: WorkExperience[]; open?: 
             <summary className="flex cursor-pointer items-start gap-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <div className="min-w-0 flex-1">
                 <p className="font-medium">
-                  {role.title} <span className="text-muted-foreground">at</span> {role.company}
+                  {role.title} <span className="text-muted-foreground">at</span>{" "}
+                  {role.url ? (
+                    <LinkPreview
+                      href={role.url}
+                      className="underline decoration-border underline-offset-[3px] transition-colors hover:text-taxi-ink hover:decoration-taxi-ink"
+                    >
+                      {role.company}
+                      <ArrowUpRight className="ml-0.5 inline size-3.5 -translate-y-px text-muted-foreground" aria-hidden />
+                    </LinkPreview>
+                  ) : (
+                    role.company
+                  )}
                   {role.end === "Present" && (
                     <span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 align-middle text-xs font-medium text-taxi-ink">
                       <span className="live-dot size-1.5 rounded-full bg-primary" aria-hidden />

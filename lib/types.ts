@@ -26,6 +26,8 @@ export interface DateRange {
 export interface WorkExperience extends DateRange {
   title: string
   company: string
+  /** company site; makes the company name a link */
+  url?: string
   location: string
   bullets: string[]
 }
