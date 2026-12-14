@@ -2,17 +2,9 @@
 
 import type React from "react"
 import { useRef, useState } from "react"
-import { Phone, Mail, Linkedin, Github, Send, CheckCircle, Loader2 } from "lucide-react"
-import { SectionHeader } from "@/components/section-header"
-import { Button } from "@/components/ui/button"
+import { Send, CheckCircle, Loader2 } from "lucide-react"
+import { Section, linkClass } from "@/components/section"
 import { DATA } from "@/data/resume"
-
-const contactInfo = [
-  { icon: Phone, label: "Phone", value: DATA.contact.tel, href: `tel:${DATA.contact.tel.replace(/[^+\d]/g, "")}` },
-  { icon: Mail, label: "Email", value: DATA.contact.email, href: `mailto:${DATA.contact.email}` },
-  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/koustavx08", href: DATA.contact.social.LinkedIn.url },
-  { icon: Github, label: "GitHub", value: "github.com/koustavx08", href: DATA.contact.social.GitHub.url },
-]
 
 type FormErrors = {
   name?: string
@@ -21,7 +13,7 @@ type FormErrors = {
 }
 
 const inputClass = (hasError: boolean) =>
-  `w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring ${
+  `w-full rounded-xl border bg-card px-3.5 py-2.5 text-[15px] text-foreground caret-[var(--taxi-ink)] placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring ${
     hasError ? "border-destructive" : "border-input"
   }`
 
@@ -38,7 +30,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
+      <label htmlFor={id} className="mb-1.5 block text-sm text-muted-foreground">
         {label}
       </label>
       {children}
@@ -143,42 +135,40 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-3xl px-4 py-20">
-      <SectionHeader label="Contact" title="Get In Touch" subtitle="Let's build something together" />
+    <Section
+      id="contact"
+      title="Say hi"
+      note="Hiring, building something, or running an event? Drop a line."
+    >
+      <p className="mb-5 text-[15px] text-muted-foreground">
+        Email{" "}
+        <a href={`mailto:${DATA.contact.email}`} className={linkClass}>
+          {DATA.contact.email}
+        </a>{" "}
+        or call{" "}
+        <a href={`tel:${DATA.contact.tel.replace(/[^+\d]/g, "")}`} className={`${linkClass} tabular-nums`}>
+          {DATA.contact.tel}
+        </a>
+        , or use the form.
+      </p>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <div className="space-y-3">
-          {contactInfo.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.href.startsWith("http") ? "_blank" : undefined}
-              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="rounded-lg bg-primary/10 p-2.5 text-primary">
-                <item.icon className="size-4" aria-hidden />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{item.label}</p>
-                <p className="text-sm font-medium text-foreground">{item.value}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <div className="rounded-xl border border-border bg-card p-6">
+      <div>
           {isSubmitted ? (
-            <div className="flex h-full flex-col items-center justify-center py-8 text-center" role="status" aria-live="polite">
-              <CheckCircle className="mb-4 size-12 text-green-500" aria-hidden />
-              <h3 className="text-lg font-semibold text-foreground">Message Sent!</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Thanks — I&apos;ll reply within 48 hours.</p>
-              <Button variant="outline" className="mt-6" onClick={() => setIsSubmitted(false)}>
+            <div className="flex flex-col items-start rounded-2xl border border-border bg-card p-6" role="status" aria-live="polite">
+              <CheckCircle className="mb-3 size-6 text-taxi-ink" aria-hidden />
+              <h3 className="font-semibold text-foreground">Message sent</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Thanks. I&apos;ll reply within 48 hours.</p>
+              <button
+                type="button"
+                className="mt-5 rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                onClick={() => setIsSubmitted(false)}
+              >
                 Send another message
-              </Button>
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="grid gap-4 sm:grid-cols-2">
               <Field id="name" label="Name" error={errors.name}>
                 <input
                   ref={nameRef}
@@ -213,6 +203,7 @@ export function ContactSection() {
                   placeholder="your@email.com"
                 />
               </Field>
+              </div>
 
               <Field id="message" label="Message" error={errors.message}>
                 <textarea
@@ -232,35 +223,31 @@ export function ContactSection() {
               </Field>
 
               {submitError && (
-                <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive" role="alert">
+                <div className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive" role="alert">
                   {submitError}
                 </div>
               )}
 
-              <Button type="submit" disabled={isSubmitting} className="w-full">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm font-semibold text-background transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60"
+              >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
-                    Sending...
+                    Sending…
                   </>
                 ) : (
                   <>
                     <Send className="size-4" aria-hidden />
-                    Send Message
+                    Send message
                   </>
                 )}
-              </Button>
-
-              <p className="text-center text-xs text-muted-foreground">
-                Or email me at{" "}
-                <a href={`mailto:${DATA.contact.email}`} className="text-primary hover:underline">
-                  {DATA.contact.email}
-                </a>
-              </p>
+              </button>
             </form>
           )}
-        </div>
       </div>
-    </section>
+    </Section>
   )
 }
