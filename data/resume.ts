@@ -284,7 +284,7 @@ export const DATA = {
 
   leadership: [
     {
-      title: "Lead Organiser & PR/Outreach Lead",
+      title: "Community Manager",
       organization: "CalTech Circle",
       url: "https://instagram.com/caltechcircle",
       start: "2026-03",
