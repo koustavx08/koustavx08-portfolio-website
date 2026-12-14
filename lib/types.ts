@@ -1,3 +1,4 @@
+import type { ComponentType } from "react"
 import type { LucideIcon } from "lucide-react"
 
 export interface NavItem {
@@ -8,7 +9,7 @@ export interface NavItem {
 export interface SocialLink {
   name: string
   url: string
-  icon: LucideIcon
+  icon: LucideIcon | ComponentType<{ className?: string; "aria-hidden"?: boolean }>
 }
 
 export interface StackItem {

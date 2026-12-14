@@ -13,7 +13,9 @@ async function getAccessToken(): Promise<string | null> {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
-    cache: "no-store",
+    // token lives 60 min; cache it 50 so pages stay static (ISR) instead of rendering per visit
+    cache: "force-cache",
+    next: { revalidate: 3000 },
   })
   if (!res.ok) return null
   return (await res.json()).access_token ?? null

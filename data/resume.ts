@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, Globe, Instagram, Package, FolderOpen } from "lucide-react"
+import { XLogo } from "@/components/icons/x-logo"
 import type {
   NavItem,
   SocialLink,
@@ -42,6 +43,11 @@ export const DATA = {
         name: "LinkedIn",
         url: "https://linkedin.com/in/koustavx08",
         icon: Linkedin,
+      },
+      X: {
+        name: "X",
+        url: "https://x.com/koustavx08",
+        icon: XLogo,
       },
       Email: {
         name: "Email",
