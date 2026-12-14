@@ -13,6 +13,7 @@ const HIDDEN = new Set([
   "vedanthk-engr/promptwaves-submissions",
   "Subham19181/Legiwise.ai",
   "ritaban06/online-event-collab-platform",
+  "ritaban06/mini-js-games-hub",
 ])
 
 type PR = { title: string; url: string; number: number; merged: boolean; date: string }
