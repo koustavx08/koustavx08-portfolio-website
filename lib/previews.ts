@@ -5,6 +5,7 @@ export const PREVIEWS = new Set<string>([
   "cloak-dashboard-psi-vercel-app",
   "drive-google-com-drive-folders-14tjteoui98n2k5p34vqaihsa0f56vssp-usp-drive-link",
   "dropouthacks-tech",
+  "educathon-jet-vercel-app",
   "educathon-samarthtmsl-in",
   "github-com-casualgamer-dev-autolayout-ai",
   "github-com-koustavx08-atscribe",

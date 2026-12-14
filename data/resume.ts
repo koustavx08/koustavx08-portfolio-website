@@ -271,7 +271,7 @@ export const DATA = {
     {
       title: "Lead Organiser",
       organization: "EDUC-A-THON '27",
-      url: "https://educathon.samarthtmsl.in/",
+      url: "https://educathon-jet.vercel.app/",
       start: "2026-12",
       end: "Present",
       description:

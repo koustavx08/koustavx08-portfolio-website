@@ -4,6 +4,7 @@
 # Run after adding or changing links:  pnpm previews   (needs Chrome or Edge, and ffmpeg)
 # Screenshots come from your local browser in headless mode, so there is no API quota.
 # Links without a saved screenshot still fall back to Microlink at hover time. FORCE=1 re-shoots all.
+# npmjs.com is skipped: it serves headless browsers a Cloudflare bot check instead of the page.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -39,6 +40,7 @@ export out browser
 
 awk '/projects: \[/{f=1} f' data/resume.ts \
   | grep -oE '(href|url): "https?://[^"]+"' | cut -d'"' -f2 | sort -u \
+  | grep -vE 'npmjs\.com' \
   | xargs -P 4 -I{} bash -c 'shoot "$@"' _ {}
 
 # the list LinkPreview checks before falling back to the live API
