@@ -90,7 +90,9 @@ export async function OssContributions() {
     <>
       <Wire />
       <Section
+        id="open-source"
         title="Open source"
+        aside="one pr at a time :)"
         note={`${merged} merged · ${open} open across ${repos.length} projects i don't maintain. live from github :)`}
       >
         <ul className="space-y-6">

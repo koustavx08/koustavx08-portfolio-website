@@ -52,7 +52,7 @@ export function StructuredData({ path, posts = [] }: { path: PagePath; posts?: P
         name: DATA.name,
         alternateName: `@${DATA.handle}`,
         url: DATA.url,
-        image: DATA.avatarUrl,
+        image: absoluteUrl(DATA.avatarUrl),
         jobTitle: DATA.headline,
         homeLocation: { "@type": "Place", name: DATA.location },
         sameAs: Object.values(DATA.contact.social).map((s) => s.url).filter((url) => url.startsWith("https://")),

@@ -3,7 +3,8 @@ import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { LinkPreview } from "@/components/link-preview"
-import { Section, Wire, chipClass, linkClass } from "@/components/section"
+import { Portrait } from "@/components/portrait"
+import { HandNote, Section, SectionHeading, Wire, chipClass, linkClass } from "@/components/section"
 import { GithubGraph } from "@/components/github-graph"
 import { StackWall } from "@/components/stack-wall"
 import { ProjectFaceOut } from "@/components/projects"
@@ -14,48 +15,65 @@ import { parseDateLabel, formatDateRange } from "@/lib/date"
 
 export const metadata = pageMetadata("/")
 
+const akipoly = DATA.work.find((role) => role.company === "akipoly")
+const samarth = DATA.leadership.find((role) => role.organization === "Samarth TMSL")
 const socials = Object.values(DATA.contact.social)
 const recentRoles = [...DATA.work]
   .sort((a, b) => parseDateLabel(b.start).getTime() - parseDateLabel(a.start).getTime())
   .slice(0, 3)
 
 const moreLink =
-  "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-taxi-ink"
+  "inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-taxi-ink"
+
+const iconColors: Record<string, string> = {
+  LinkedIn: "text-blue-600 dark:text-blue-400",
+  Instagram: "text-pink-600 dark:text-pink-400",
+  Email: "text-orange-700 dark:text-orange-300",
+}
 
 export default function Home() {
   return (
     <>
       <Section title="About">
-        <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
-          <p className="text-base leading-relaxed text-pretty text-foreground">{DATA.intro}</p>
-          <p className="text-pretty">{DATA.summary}</p>
+        <div className="space-y-4 leading-7 text-pretty text-muted-foreground">
+          <p>{DATA.intro}</p>
           <p>
-            Reach me at{" "}
-            <a href={`mailto:${DATA.contact.email}`} className={linkClass}>
+            I’m a co-founder of{" "}
+            <LinkPreview href={akipoly?.url} className={linkClass}>akipoly</LinkPreview>
+            {" "}and Technical Co Head at{" "}
+            <LinkPreview href={samarth?.url} className={linkClass}>Samarth TMSL</LinkPreview>.
+            {" "}I also organise hackathons and mentor developers in{" "}
+            <Link href="/community" className={linkClass}>Kolkata’s tech communities</Link>.
+          </p>
+          <p>
+            Reach me on <LinkPreview href={DATA.contact.social.X.url} className={linkClass}>X</LinkPreview>
+            {" "}or email me at{" "}
+            <a href={`mailto:${DATA.contact.email}`} className={`${linkClass} [overflow-wrap:anywhere]`}>
               {DATA.contact.email}
-            </a>
-            , or read the formal version in my{" "}
-            <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              resume
-            </a>
-            .
+            </a>.
+          </p>
+          <p>
+            See what I’m building on{" "}
+            <LinkPreview href={DATA.contact.social.GitHub.url} className={linkClass}>GitHub</LinkPreview>
+            {" "}or take a look at my{" "}
+            <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>resume</a>.
           </p>
         </div>
       </Section>
 
-      <section className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 min-[350px]:gap-x-4">
-        <h2 className="text-lg font-semibold tracking-[-0.02em]">Find me</h2>
-        <ul className="flex flex-wrap gap-1.5 sm:gap-2">
+      <section className="relative mt-6">
+        <SectionHeading title="Find me" aside="come say hi :)" pointTo="chips" />
+        <ul className="mt-2 grid grid-cols-2 gap-2 min-[345px]:grid-cols-3 sm:flex sm:flex-wrap sm:gap-3">
           {socials.map((s) => (
             <li key={s.name}>
               <LinkPreview
                 href={s.url}
-                preview={{ title: DATA.name, detail: `@${DATA.handle}`, image: "/images/koustav.webp" }}
+                preview={{ title: DATA.name, detail: `@${DATA.handle}`, image: <Portrait compact /> }}
                 aria-label={s.name}
-                className={chipClass}
+                className={`${chipClass} w-full justify-center sm:w-auto`}
               >
-                <s.icon className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{s.name}</span>
+                <s.icon className={`size-4 ${iconColors[s.name] ?? ""}`} aria-hidden />
+                {s.name}
               </LinkPreview>
             </li>
           ))}
@@ -64,9 +82,11 @@ export default function Home() {
 
       <Wire />
 
+      <GithubGraph />
+
       <Section title="Selected work" note="the one i'd show you first :)">
         <ProjectFaceOut project={DATA.projects[0]} />
-        <Link href="/projects" className={moreLink}>
+        <Link href="/projects" className={`mt-4 ${moreLink}`}>
           All {DATA.projects.length} projects <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </Section>
@@ -98,22 +118,23 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <Link href="/experience" className={moreLink}>
-          Full experience <ArrowRight className="size-3.5" aria-hidden />
-        </Link>
+        <div className="relative mt-4 flex items-center gap-3">
+          <Link href="/experience" className={moreLink}>
+            Full experience <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+          <HandNote target="experience">the full story</HandNote>
+        </div>
       </Section>
 
       <Wire />
 
-      <GithubGraph />
-
-      <Section title="Stack" note="the usual suspects.">
+      <Section title="Stack" aside="my everyday tools" pointTo="chips">
         <StackWall />
       </Section>
 
       <Wire />
 
-      <Section title="Kind words" note="people said nice things. i'm not crying, you are :')">
+      <Section title="Kind words" note="People said nice things. I’m not crying, you are :’)">
         <div className="space-y-8">
           {testimonials.map((t) => (
             <figure key={t.name}>

@@ -23,8 +23,8 @@ const text = (html: string) =>
     .replace(/\s+/g, " ")
     .trim()
 
-// Medium's image server crops and resizes on request: a 2x thumbnail instead of the 1024px original.
-const thumb = (src?: string) => (src ? `https://miro.medium.com/v2/resize:fill:224:160/${src.split("/").pop()}` : null)
+// Medium's image server crops and resizes on request: use a 2x cover for the two-column blog grid.
+const thumb = (src?: string) => (src ? `https://miro.medium.com/v2/resize:fill:656:369/${src.split("/").pop()}` : null)
 
 export async function getPosts(user: string): Promise<Post[]> {
   try {

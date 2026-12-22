@@ -21,13 +21,13 @@ const rowMeta = "shrink-0 text-[13px] tabular-nums text-muted-foreground"
 export default function CommunityPage() {
   return (
     <>
-      <Section title="Community" note="organising, building and running events in kolkata and beyond ^_^">
+      <Section title="Community" note="Meetups, hackathons and developer communities in Kolkata and beyond." aside="meet up soon?">
         <ul className="-mx-3 divide-y divide-border">
           {leadership.map((role) => {
             const body = (
               <>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <p className="min-w-0 text-[15px]">
+                  <p className="min-w-0 text-base">
                     <span className="font-medium">{role.title}</span>{" "}
                     <span className="text-muted-foreground">
                       at{" "}
@@ -49,7 +49,7 @@ export default function CommunityPage() {
                   )}
                 </div>
                 {role.description && (
-                  <p className="mt-1 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">{role.description}</p>
+                  <p className="mt-1 max-w-[64ch] text-[15px] leading-relaxed text-muted-foreground">{role.description}</p>
                 )}
                 {role.highlights && (
                   <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -67,12 +67,12 @@ export default function CommunityPage() {
                 {role.url ? (
                   <LinkPreview
                     href={role.url}
-                    className="group block rounded-xl px-3 py-3 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring"
+                    className="group block rounded-xl px-3 py-4 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     {body}
                   </LinkPreview>
                 ) : (
-                  <div className="px-3 py-3">{body}</div>
+                  <div className="px-3 py-4">{body}</div>
                 )}
               </li>
             )
@@ -80,7 +80,7 @@ export default function CommunityPage() {
         </ul>
       </Section>
 
-      <Section title="Wins" note="hackathons, competitions and a few happy accidents :)">
+      <Section title="Wins" note="Hackathons, competitions and a few happy accidents :)">
         <ul className="divide-y divide-border border-y border-border">
           {achievements.map((a) => (
             <li key={a.title} className="py-3.5">

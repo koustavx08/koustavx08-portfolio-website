@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Globe, Instagram, Package, FolderOpen } from "lucide-react"
+import { BookOpenText, Github, Linkedin, Mail, Globe, Instagram, Package, FolderOpen } from "lucide-react"
 import { XLogo } from "@/components/icons/x-logo"
 import type {
   NavItem,
@@ -22,7 +22,7 @@ export const DATA = {
   intro: "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI.",
   summary:
     "As Co-founder of akipoly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",
-  avatarUrl: "https://avatars.githubusercontent.com/u/188374553?v=4",
+  avatarUrl: "/images/koustav-profile.webp",
   resumeUrl: "/resume.pdf",
 
   navbar: [
@@ -61,6 +61,11 @@ export const DATA = {
         name: "Instagram",
         url: "https://instagram.com/koustavx08",
         icon: Instagram,
+      },
+      Medium: {
+        name: "Medium",
+        url: "https://medium.com/@koustavx08",
+        icon: BookOpenText,
       },
     } satisfies Record<string, SocialLink>,
   },

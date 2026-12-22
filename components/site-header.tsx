@@ -1,7 +1,8 @@
 import { LinkPreview } from "@/components/link-preview"
+import { HandNote } from "@/components/section"
 import { Portrait } from "@/components/portrait"
 import { KolkataSky } from "@/components/kolkata-sky"
-import { Cloud, CloudRain, FileText, Sun } from "lucide-react"
+import { FileText } from "lucide-react"
 import { LiveClock } from "@/components/live-clock"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { TabNav } from "@/components/tab-nav"
@@ -33,51 +34,54 @@ async function getWeather() {
 }
 
 const controlClass =
-  "grid size-9 place-items-center rounded-xl border border-foreground/25 bg-background text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  "grid size-8 place-items-center rounded-md border border-background/40 bg-foreground/90 text-background transition-colors hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 export async function SiteHeader() {
   const weather = await getWeather()
-  const WeatherIcon = weather?.rain ? CloudRain : weather?.cloud ? Cloud : Sun
 
   return (
     <header className="relative">
       <KolkataSky rain={!!weather?.rain} cloud={!!weather?.cloud} />
 
-      <div className="absolute top-3 right-3 z-10 flex gap-2 sm:top-4 sm:right-5">
+      <div className="absolute right-4 top-4 z-10 flex gap-2 lg:fixed">
         <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open resume (PDF)" title="Resume" className={controlClass}>
           <FileText className="size-4" aria-hidden />
         </a>
         <ThemeToggle className={controlClass} />
       </div>
 
-      <div className="relative mx-auto max-w-2xl px-5">
-        <div className="flex h-[60px] items-center gap-2 pr-20 text-xs min-[360px]:gap-3 min-[360px]:text-[13px] font-medium tabular-nums sm:h-[68px] sm:gap-4">
-          <span className="inline-flex items-center gap-2">
-            <span className="live-dot size-2 rounded-full bg-primary" aria-hidden />
-            Kolkata
-          </span>
-          <LiveClock />
+      <div className="portfolio-column relative">
+        <div className="flex h-16 items-center gap-1.5 pr-20 text-xs tabular-nums min-[360px]:text-[13px] sm:gap-2 sm:text-sm">
+          <span>Kolkata</span>
           {weather && (
-            <span className="inline-flex items-center gap-1.5 border-l border-current/30 pl-2 min-[360px]:pl-3 sm:pl-4" title={weather.label}>
-              <WeatherIcon className="size-4" aria-hidden />
-              {weather.temp}°C<span className="max-sm:sr-only"> {weather.label}</span>
-            </span>
+            <>
+              <span aria-hidden>·</span>
+              <span title={weather.label}>
+                {weather.temp}°C<span className="max-sm:sr-only">, {weather.label}</span>
+              </span>
+            </>
           )}
+          <span aria-hidden>·</span>
+          <LiveClock />
+          <HandNote target="clock">my local time</HandNote>
         </div>
 
-        <div className="flex items-start gap-4 pt-[104px] sm:pt-24">
-          <Portrait />
-          <div className="min-w-0 pt-2">
+        <div className="flex flex-col items-start gap-3 pt-10 sm:flex-row sm:items-end sm:gap-4 sm:pt-12">
+          <div className="relative flex shrink-0 items-center gap-3">
+            <Portrait />
+            <HandNote target="portrait">hey, that’s me :)</HandNote>
+          </div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <h1 className="text-xl min-[390px]:text-2xl font-semibold tracking-[-0.025em]">{DATA.name}</h1>
+              <h1 className="text-xl font-medium tracking-tight">{DATA.name}</h1>
               <LinkPreview
                 href={DATA.contact.social.GitHub.url}
-                className="text-sm text-muted-foreground transition-colors hover:text-taxi-ink"
+                className="text-sm text-foreground/75 transition-colors hover:underline"
               >
                 @{DATA.handle}
               </LinkPreview>
             </div>
-            <p className="mt-0.5 text-sm text-pretty text-muted-foreground sm:text-[15px]">{DATA.headline}</p>
+            <p className="text-[15px] leading-6 text-pretty text-foreground/85 sm:text-base">{DATA.headline}</p>
           </div>
         </div>
 

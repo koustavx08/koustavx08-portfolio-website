@@ -138,7 +138,8 @@ export function ContactSection() {
     <Section
       id="contact"
       title="Say hi"
-      note="hiring, building something, or running an event? say hi :)"
+      aside="chai sometime?"
+      note="Hiring, building something, or running an event? Say hi :)"
     >
       <p className="mb-5 text-[15px] text-muted-foreground">
         Email{" "}
@@ -156,8 +157,8 @@ export function ContactSection() {
           {isSubmitted ? (
             <div className="flex flex-col items-start rounded-2xl border border-border bg-card p-6" role="status" aria-live="polite">
               <CheckCircle className="mb-3 size-6 text-taxi-ink" aria-hidden />
-              <h3 className="font-semibold text-foreground">message sent ^_^</h3>
-              <p className="mt-1 text-sm text-muted-foreground">thanks! i&apos;ll reply within 48 hours.</p>
+              <h3 className="font-semibold text-foreground">Message sent ^_^</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Thanks! I&apos;ll reply within 48 hours.</p>
               <button
                 type="button"
                 className="mt-5 rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

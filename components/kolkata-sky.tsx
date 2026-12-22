@@ -26,7 +26,7 @@ const near = roofline(11)
 
 export function KolkataSky({ rain, cloud }: { rain: boolean; cloud: boolean }) {
   return (
-    <div className="kolkata-sky pointer-events-none absolute inset-x-0 top-0 h-[212px] overflow-hidden" aria-hidden>
+    <div className="kolkata-sky pointer-events-none absolute inset-x-0 top-0 h-[190px] overflow-hidden" aria-hidden>
       <svg viewBox="0 0 1440 212" preserveAspectRatio="none" className="absolute h-full w-full min-w-[1440px]">
         <defs>
           <g id="aerial" stroke="currentColor" fill="none">
@@ -53,7 +53,7 @@ export function KolkataSky({ rain, cloud }: { rain: boolean; cloud: boolean }) {
           <path d="M740 114l103-6 73-1 19-2 89-2-153 9ZM1020 97l132-9 15-3 176-7-63 6 176-5v6l-310 10Z" />
           <path d="M624 132l214-9-8 3 123-2-253 10ZM1240 114l180-13 39 13Z" />
         </g>
-        {cloud && <rect width="1440" height="212" fill="#545369" opacity=".18" />}
+        {cloud && <rect width="1440" height="212" fill="#545369" opacity=".09" />}
 
         <g className="text-[#756878] dark:text-[#413551]" fill="currentColor">
           <path d={distant} transform="translate(0 -7)" opacity=".42" />
@@ -102,7 +102,7 @@ export function KolkataSky({ rain, cloud }: { rain: boolean; cloud: boolean }) {
             </g>
           </g>
 
-          <path d="M0 212v-57h78v-18h34v11h54v12h36v-7h17v11h70v-6h25v12h94v-9h36v6h75v-9h19v10h141v-18h31v12h48v9h84v-9h35v-7h25v13h52v-6h28v8h89v-9h34v9h77v-3h51v-11h42v-14h66v18h42v-27h57v79Z" />
+          <path fill="var(--background)" d="M0 212v-57h78v-18h34v11h54v12h36v-7h17v11h70v-6h25v12h94v-9h36v6h75v-9h19v10h141v-18h31v12h48v9h84v-9h35v-7h25v13h52v-6h28v8h89v-9h34v9h77v-3h51v-11h42v-14h66v18h42v-27h57v79Z" />
           <use href="#aerial" x="102" y="137" />
           <use href="#tank" x="24" y="155" />
           <use href="#tank" x="296" y="158" />

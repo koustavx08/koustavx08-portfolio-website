@@ -2,6 +2,7 @@ import Image from "next/image"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import type { Project } from "@/lib/types"
 import { LinkPreview } from "@/components/link-preview"
+import { HandNote } from "@/components/section"
 
 function Links({ project }: { project: Project }) {
   return (
@@ -53,7 +54,10 @@ function ProjectPreview({ project }: { project: Project }) {
 /** The chosen project, turned face-out on the rack. */
 export function ProjectFaceOut({ project }: { project: Project }) {
   return (
-    <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <article className="relative rounded-2xl border border-border bg-card p-5 sm:p-6">
+      {project.preview && project.links.some((link) => link.type === "Website") && (
+        <HandNote target="demo">try it live :)</HandNote>
+      )}
       <ProjectPreview project={project} />
       <h3 className="text-2xl font-semibold tracking-[-0.025em] text-balance">{project.title}</h3>
       <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{project.description}</p>

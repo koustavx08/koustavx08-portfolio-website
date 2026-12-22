@@ -4,7 +4,14 @@ import { useEffect, useRef, useState, type PointerEvent } from "react"
 
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 
-const LEVEL = ["bg-border", "bg-primary/30", "bg-primary/55", "bg-primary/80", "bg-primary"]
+// More activity deepens the yellow on paper and brightens it on charcoal.
+const LEVEL = [
+  "bg-muted dark:bg-card",
+  "bg-[#ffda69] dark:bg-[#896918]",
+  "bg-[#f2b910] dark:bg-[#bc901c]",
+  "bg-[#c68d00] dark:bg-primary",
+  "bg-[#906500] dark:bg-[#ffe794]",
+]
 const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 
 type Tip = { x: number; bx: number; y: number; text: string }
@@ -67,7 +74,7 @@ export function ContributionGrid({ days, total }: { days: Day[]; total: number }
         onPointerOver={show}
         onPointerDown={show}
         onPointerLeave={() => setTip(null)}
-        className="grid grid-flow-col grid-rows-7 gap-[2px] sm:gap-[3px]"
+        className="grid grid-flow-col grid-rows-7 gap-[2px]"
       >
         {cells.map((d, i) => {
           const col = Math.floor(i / 7)

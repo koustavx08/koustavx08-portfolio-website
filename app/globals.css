@@ -4,24 +4,24 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Tram Wire Dusk. Ground: monsoon-washed paper (light) / warm charcoal (dark).
-   Taxi yellow is the only accent, reserved for live, active or chosen. */
+   Taxi yellow marks live and active states. */
 :root {
-  --background: #e9e8e3;
-  --foreground: #1c1a17;
-  --card: #e0dfd8;
-  --card-foreground: #1c1a17;
+  --background: #faf7f5;
+  --foreground: #252320;
+  --card: #f0edeb;
+  --card-foreground: #252320;
   --primary: #f2c230;
-  --primary-foreground: #1c1a17;
-  --secondary: #dcdad2;
-  --secondary-foreground: #1c1a17;
-  --muted: #dcdad2;
-  --muted-foreground: #54514a;
-  --accent: #dcdad2;
-  --accent-foreground: #1c1a17;
+  --primary-foreground: #252320;
+  --secondary: #e9e5e2;
+  --secondary-foreground: #252320;
+  --muted: #e9e5e2;
+  --muted-foreground: #645f5b;
+  --accent: #e9e5e2;
+  --accent-foreground: #252320;
   --destructive: #b3261e;
-  --destructive-foreground: #e9e8e3;
-  --border: #cbc9c0;
-  --input: #cbc9c0;
+  --destructive-foreground: #faf7f5;
+  --border: #e2dedb;
+  --input: #e2dedb;
   --ring: #6b4d00;
   /* taxi yellow as text needs a darker cut on paper to hold 4.5:1 */
   --taxi-ink: #6b4d00;
@@ -29,22 +29,22 @@
 }
 
 .dark {
-  --background: #161412;
-  --foreground: #ece6da;
-  --card: #1e1c19;
-  --card-foreground: #ece6da;
+  --background: #191817;
+  --foreground: #f0edeb;
+  --card: #282625;
+  --card-foreground: #f0edeb;
   --primary: #f2c230;
-  --primary-foreground: #1c1a17;
-  --secondary: #26231f;
-  --secondary-foreground: #ece6da;
-  --muted: #26231f;
-  --muted-foreground: #b5ad9f;
-  --accent: #26231f;
-  --accent-foreground: #ece6da;
+  --primary-foreground: #252320;
+  --secondary: #34312f;
+  --secondary-foreground: #f0edeb;
+  --muted: #34312f;
+  --muted-foreground: #b8b3af;
+  --accent: #34312f;
+  --accent-foreground: #f0edeb;
   --destructive: #f2867c;
-  --destructive-foreground: #161412;
-  --border: #3a352f;
-  --input: #3a352f;
+  --destructive-foreground: #191817;
+  --border: #383533;
+  --input: #383533;
   --ring: #f2c230;
   --taxi-ink: #f2c230;
 }
@@ -83,7 +83,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* the whole site speaks in small letters; what you type into a form keeps its case */
+    /* Keep the original casing in the content and in form fields. */
     text-transform: lowercase;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -115,29 +115,152 @@
   }
 }
 
-/* Keep the city on the same horizon as the portrait at every width. */
+.portfolio-column {
+  width: min(100% - 2rem, 42rem);
+  margin-inline: auto;
+}
+
+.hand-note {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font: 600 1.25rem/1.05 var(--font-caveat), cursive;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--primary));
+  pointer-events: none;
+  user-select: none;
+}
+.hand-note span {
+  rotate: -4deg;
+  text-wrap: balance;
+}
+.hand-note svg {
+  flex: none;
+  width: 2.25rem;
+  height: auto;
+  color: var(--taxi-ink);
+  transform: rotate(22deg);
+}
+.hand-note[data-target="demo"],
+.hand-note[data-target="clock"] {
+  display: none;
+}
+.hand-note[data-target="clock"],
+.hand-note[data-target="portrait"] {
+  color: var(--foreground);
+}
+@media (40rem <= width < 74rem) {
+  .hand-note[data-target="portrait"] {
+    display: none;
+  }
+}
+@media (width >= 48rem) {
+  .hand-note[data-target="clock"] {
+    display: flex;
+  }
+  .hand-note[data-target="clock"] svg {
+    width: 2.875rem;
+    color: currentColor;
+  }
+}
+
+/* On small screens the graph note fits beside the live status. */
+.hand-note[data-target="graph"] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.375rem);
+  max-width: calc(100% - 7.5rem);
+}
+.hand-note[data-target="graph"] svg {
+  transform: translateY(-0.25rem) scaleY(-1);
+}
+
+/* The outer margins can fit a full note once each one is 16rem wide. */
+@media (width >= 74rem) {
+  .hand-note:not([data-target="clock"]) {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    top: -0.75rem;
+    width: max-content;
+    max-width: calc(50vw - 23rem);
+    flex-direction: row-reverse;
+    font-size: 1.5rem;
+  }
+  .hand-note:not([data-target="clock"]) svg {
+    width: 3.5rem;
+    transform: scaleX(-1);
+  }
+  .hand-note:not([data-target="clock"]) span {
+    translate: 0 -0.375rem;
+  }
+  .hand-note[data-target="chips"] {
+    top: calc(100% - 0.25rem);
+  }
+  .hand-note:is([data-target="portrait"], [data-target="experience"]) {
+    top: calc(50% - 1.625rem);
+  }
+  .hand-note:is([data-target="graph"], [data-target="demo"]) {
+    flex-direction: row;
+    right: auto;
+    left: calc(100% + 0.5rem);
+    top: calc(50% - 1.625rem);
+  }
+  /* Aim at the centre of the featured project's 14rem-wide preview. */
+  .hand-note[data-target="demo"] {
+    display: flex;
+    left: calc(100% - 0.75rem);
+    top: 4.25rem;
+  }
+  .hand-note:is([data-target="graph"], [data-target="demo"]) svg {
+    transform: none;
+  }
+}
+
+/* The foreground rooftops share the page colour, ending the sky at the roofline. */
 .kolkata-sky {
-  background: linear-gradient(#9bbbd6, #d9d9cb 47%, #ffdfac 72%);
+  --sun-x: 70%;
+  --sky-top: #69adef;
+  --horizon: #e1effe;
+  --sun: #fffce7;
+  --glow: #fff7c8aa;
+  background:
+    radial-gradient(circle at var(--sun-x) 43px, var(--sun) 0 18px, var(--glow) 21px, transparent 92px),
+    radial-gradient(ellipse 32% 90% at var(--sun-x) 23%, var(--glow), transparent),
+    linear-gradient(var(--sky-top), var(--horizon) 165px);
 }
 .dark .kolkata-sky {
-  background: linear-gradient(#13172f, #33345b 32%, #805786 51%, #ef8c78 68%, #ffbe89 78%);
+  --sky-top: #203861;
+  --horizon: #393345;
+  --sun: #ffecc6;
+  --glow: #ffb38963;
 }
 .kolkata-sky svg {
   left: 50%;
+  height: 192px;
   transform: translateX(-50%);
 }
 @media (width < 1440px) {
   .kolkata-sky svg {
-    /* At tablet widths pin the right edge of the 1440px artwork. */
     left: max(68%, calc(100% - 331px));
     transform: translateX(-1109px);
   }
 }
-.kolkata-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 70%, var(--background) 86%);
+@media (width >= 40rem) {
+  /* Leave the bridge unobstructed to the right of the profile. */
+  .kolkata-sky::after {
+    content: "";
+    position: absolute;
+    inset: 82px 0 0;
+    background: linear-gradient(transparent, var(--background) 62px);
+    mask-image: linear-gradient(to right, transparent calc(50% - 660px), #000 calc(50% - 520px) calc(50% + 82px), transparent calc(50% + 190px));
+  }
+}
+@media (width < 48rem) {
+  .kolkata-sky { --sun-x: 64%; }
+}
+@media (width < 40rem) {
+  .hand-note[data-target="portrait"] { translate: 0 1.625rem; }
+  .hand-note[data-target="portrait"] svg { transform: translateY(-0.375rem) rotate(44deg); }
 }
 
 /* Live dot: the one thing that is allowed to pulse. */
@@ -177,7 +300,7 @@
 }
 @keyframes cell-twinkle {
   0%, 100% { filter: none; }
-  50% { filter: brightness(1.45) saturate(1.2); }
+  50% { filter: brightness(1.06); }
 }
 [data-armed="true"] .cell {
   opacity: 0;

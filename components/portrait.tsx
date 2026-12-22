@@ -1,22 +1,18 @@
-"use client"
-
 import Image from "next/image"
-import { useState } from "react"
 import { DATA } from "@/data/resume"
 
-// Local copy of the 64px GitHub portrait for slow or unavailable avatar requests.
-export function Portrait() {
-  const [failed, setFailed] = useState(false)
+export function Portrait({ compact = false }: { compact?: boolean }) {
   return (
-    <Image
-      src={failed ? "/images/koustav.webp" : DATA.avatarUrl}
-      unoptimized={failed}
-      onError={() => setFailed(true)}
-      alt=""
-      width={64}
-      height={64}
-      priority
-      className="size-16 shrink-0 rounded-full bg-card bg-[url(/images/koustav.webp)] bg-cover ring-4 ring-background"
-    />
+    <span className={`relative block shrink-0 overflow-hidden rounded-full bg-card ring-1 ring-foreground/10 ${compact ? "size-14" : "size-16"}`}>
+      {/* Keep the face centred in both circular frames. */}
+      <Image
+        src={DATA.avatarUrl}
+        alt=""
+        width={144}
+        height={192}
+        priority={!compact}
+        className="absolute left-1/2 top-1/2 h-auto w-[225%] max-w-none -translate-x-[44.5%] -translate-y-[63%]"
+      />
+    </span>
   )
 }

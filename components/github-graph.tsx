@@ -1,5 +1,5 @@
 import { LinkPreview } from "@/components/link-preview"
-import { Section } from "@/components/section"
+import { HandNote, Section } from "@/components/section"
 import { Github } from "lucide-react"
 import { ContributionGrid, type Day } from "@/components/contribution-grid"
 import { DATA } from "@/data/resume"
@@ -85,7 +85,7 @@ export async function GithubGraph() {
   if (!data || data.days.length === 0) return null
 
   return (
-    <Section title="Right now" note="live from github, yes i actually commit ;)">
+    <Section title="GitHub activity">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
         <LinkPreview
           href={DATA.contact.social.GitHub.url}
@@ -97,7 +97,13 @@ export async function GithubGraph() {
           {data.total.toLocaleString("en-US")} contributions in the last year
         </span>
       </div>
-      <ContributionGrid days={data.days} total={data.total} />
+      <div className="relative">
+        <ContributionGrid days={data.days} total={data.total} />
+        <HandNote target="graph">a day per square</HandNote>
+      </div>
+      <p className="mt-2 flex items-center gap-2 text-[13px] font-medium">
+        <span className="live-dot size-1.5 rounded-full bg-primary" aria-hidden /> Live from GitHub
+      </p>
     </Section>
   )
 }

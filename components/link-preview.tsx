@@ -1,12 +1,12 @@
 "use client"
 
-import { useEffect, useState, type AnchorHTMLAttributes } from "react"
+import { useEffect, useState, type AnchorHTMLAttributes, type ReactElement } from "react"
 import { createPortal } from "react-dom"
 import { ArrowUpRight, Globe, LoaderCircle } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import { PREVIEWS } from "@/lib/previews"
 
-type Preview = { title: string; detail: string; image?: string | null }
+type Preview = { title: string; detail: string; image?: string | ReactElement | null }
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { preview?: Preview }
 
 // Prefer an existing screenshot, then content we already have (profiles, posts,
@@ -51,12 +51,13 @@ function PreviewContent({ url, preview }: { url: URL; preview?: Preview }) {
     )
   }
 
+  const image = !src && state !== "failed" ? preview?.image : null
   return (
     <div className="flex size-full flex-col items-center justify-center gap-1.5 px-4 text-center">
-      {preview?.image && !src && state !== "failed" ? (
+      {typeof image === "string" ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview.image} alt="" className="size-14 rounded-full object-cover" onError={() => setState("failed")} />
-      ) : (
+        <img src={image} alt="" className="size-14 rounded-full object-cover" onError={() => setState("failed")} />
+      ) : image ?? (
         <Globe className="mb-1 size-6 text-muted-foreground" />
       )}
       <p className="line-clamp-2 text-sm font-semibold text-balance">{preview?.title ?? url.hostname}</p>

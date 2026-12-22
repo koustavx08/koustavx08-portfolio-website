@@ -147,7 +147,7 @@ export function NowPlayingPill() {
                 preview={{ title: track.title, detail: track.artist, image: track.art }}
                 className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-foreground py-1.5 font-semibold text-background transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                play on spotify <ArrowUpRight className="size-3.5" aria-hidden />
+                Play on Spotify <ArrowUpRight className="size-3.5" aria-hidden />
               </LinkPreview>
             </motion.div>
           ) : (
@@ -161,11 +161,11 @@ export function NowPlayingPill() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex size-10 max-w-[22rem] cursor-pointer items-center justify-center gap-2 text-left sm:h-auto sm:w-auto sm:py-1.5 sm:pr-3.5 sm:pl-2 focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex size-10 max-w-[22rem] cursor-pointer items-center justify-center gap-2 text-left min-[1280px]:h-auto min-[1280px]:w-auto min-[1280px]:py-1.5 min-[1280px]:pr-3.5 min-[1280px]:pl-2 min-[1280px]:max-w-[min(22rem,calc(50vw-23rem))] focus-visible:outline-2 focus-visible:outline-ring"
             >
               <SpotifyMark />
               {track.playing && <span className="live-dot size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />}
-              <span className="hidden min-w-0 truncate sm:block">
+              <span className="hidden min-w-0 truncate min-[1280px]:block">
                 <span className="text-muted-foreground">{label} · </span>
                 <span className="font-medium">{track.title}</span>
                 <span className="text-muted-foreground"> · {track.artist}</span>
