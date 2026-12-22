@@ -1,3 +1,4 @@
+import { LinkPreview } from "@/components/link-preview"
 import { Section } from "@/components/section"
 import { Github } from "lucide-react"
 import { ContributionGrid, type Day } from "@/components/contribution-grid"
@@ -86,14 +87,12 @@ export async function GithubGraph() {
   return (
     <Section title="Right now" note="live from github, yes i actually commit ;)">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
-        <a
+        <LinkPreview
           href={DATA.contact.social.GitHub.url}
-          target="_blank"
-          rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 font-medium hover:text-taxi-ink"
         >
           <Github className="size-4" aria-hidden />@{DATA.handle}
-        </a>
+        </LinkPreview>
         <span className="text-muted-foreground tabular-nums">
           {data.total.toLocaleString("en-US")} contributions in the last year
         </span>

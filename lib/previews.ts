@@ -9,6 +9,7 @@ export const PREVIEWS = new Set<string>([
   "educathon-jet-vercel-app",
   "educathon-samarthtmsl-in",
   "github-com-casualgamer-dev-autolayout-ai",
+  "github-com-koustavx08",
   "github-com-koustavx08-atscribe",
   "github-com-koustavx08-claimr",
   "github-com-koustavx08-cloak",

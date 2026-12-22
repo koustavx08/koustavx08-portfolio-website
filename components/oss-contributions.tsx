@@ -108,10 +108,9 @@ export async function OssContributions() {
               <ul className="mt-2 divide-y divide-border border-y border-border">
                 {repo.prs.map((pr) => (
                   <li key={pr.url}>
-                    <a
+                    <LinkPreview
                       href={pr.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      preview={{ title: pr.title, detail: `${repo.name} #${pr.number} · ${pr.merged ? "merged" : "open"}` }}
                       className="group flex items-start gap-3 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       {pr.merged ? (
@@ -125,7 +124,7 @@ export async function OssContributions() {
                         <span className="hidden sm:inline"> · {day.format(new Date(pr.date))}</span>
                         <span className="block">#{pr.number}</span>
                       </span>
-                    </a>
+                    </LinkPreview>
                   </li>
                 ))}
               </ul>

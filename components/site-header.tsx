@@ -1,3 +1,4 @@
+import { LinkPreview } from "@/components/link-preview"
 import { Portrait } from "@/components/portrait"
 import { KolkataSky } from "@/components/kolkata-sky"
 import { Cloud, CloudRain, FileText, Sun } from "lucide-react"
@@ -69,14 +70,12 @@ export async function SiteHeader() {
           <div className="min-w-0 pt-2">
             <div className="flex flex-wrap items-baseline gap-x-2.5">
               <h1 className="text-xl min-[390px]:text-2xl font-semibold tracking-[-0.025em]">{DATA.name}</h1>
-              <a
+              <LinkPreview
                 href={DATA.contact.social.GitHub.url}
                 className="text-sm text-muted-foreground transition-colors hover:text-taxi-ink"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 @{DATA.handle}
-              </a>
+              </LinkPreview>
             </div>
             <p className="mt-0.5 text-sm text-pretty text-muted-foreground sm:text-[15px]">{DATA.headline}</p>
           </div>

@@ -1,3 +1,4 @@
+import { LinkPreview } from "@/components/link-preview"
 import { Wire } from "@/components/section"
 import { CloverMeadow } from "@/components/clover-meadow"
 import { DATA } from "@/data/resume"
@@ -14,15 +15,14 @@ export function Footer() {
         <ul className="flex items-center gap-1">
           {socials.map((s) => (
             <li key={s.name}>
-              <a
+              <LinkPreview
                 href={s.url}
-                target={s.url.startsWith("http") ? "_blank" : undefined}
-                rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                preview={{ title: DATA.name, detail: `@${DATA.handle}`, image: "/images/koustav.webp" }}
                 aria-label={s.name}
                 className="grid size-9 place-items-center rounded-full transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <s.icon className="size-4" aria-hidden />
-              </a>
+              </LinkPreview>
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 "use client"
 
+import { LinkPreview } from "@/components/link-preview"
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import { ArrowUpRight, X } from "lucide-react"
@@ -141,14 +142,13 @@ export function NowPlayingPill() {
                   </div>
                 </div>
               )}
-              <a
+              <LinkPreview
                 href={track.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                preview={{ title: track.title, detail: track.artist, image: track.art }}
                 className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-foreground py-1.5 font-semibold text-background transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 play on spotify <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
+              </LinkPreview>
             </motion.div>
           ) : (
             <motion.button

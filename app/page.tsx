@@ -48,17 +48,15 @@ export default function Home() {
         <ul className="flex flex-wrap gap-1.5 sm:gap-2">
           {socials.map((s) => (
             <li key={s.name}>
-              <a
+              <LinkPreview
                 href={s.url}
-                target={s.url.startsWith("http") ? "_blank" : undefined}
-                rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                preview={{ title: DATA.name, detail: `@${DATA.handle}`, image: "/images/koustav.webp" }}
                 aria-label={s.name}
-                title={s.name}
                 className={chipClass}
               >
                 <s.icon className="size-4" aria-hidden />
                 <span className="hidden sm:inline">{s.name}</span>
-              </a>
+              </LinkPreview>
             </li>
           ))}
         </ul>
@@ -124,9 +122,13 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.src} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
                 <div className="text-sm">
-                  <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-taxi-ink">
+                  <LinkPreview
+                    href={t.linkedin}
+                    preview={{ title: t.name, detail: t.designation, image: t.src }}
+                    className="font-medium hover:text-taxi-ink"
+                  >
                     {t.name}
-                  </a>
+                  </LinkPreview>
                   <p className="text-muted-foreground">{t.designation}</p>
                 </div>
               </figcaption>

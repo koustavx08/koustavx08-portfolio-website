@@ -38,7 +38,7 @@ shoot() {
 export -f slug shoot
 export out browser
 
-awk '/work: \[/{f=1} f' data/resume.ts \
+awk '/work: \[/{f=1} f || /url: "https:\/\/github.com\//' data/resume.ts \
   | grep -oE '(href|url): "https?://[^"]+"' | cut -d'"' -f2 | sort -u \
   | grep -vE 'npmjs\.com' \
   | xargs -P 4 -I{} bash -c 'shoot "$@"' _ {}

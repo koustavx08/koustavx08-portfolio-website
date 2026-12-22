@@ -40,15 +40,13 @@ function ProjectPreview({ project }: { project: Project }) {
   if (!site || !project.preview) return null
 
   return (
-    <a
+    <LinkPreview
       href={site.href}
-      target="_blank"
-      rel="noopener noreferrer"
       aria-label={`Visit ${project.title}`}
       className="mb-4 block overflow-hidden rounded-xl border border-border transition-colors hover:border-muted-foreground sm:float-right sm:mb-2 sm:ml-5 sm:w-56"
     >
       <Image src={project.preview} alt="" width={640} height={400} unoptimized className="w-full" />
-    </a>
+    </LinkPreview>
   )
 }
 
