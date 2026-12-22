@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T12:00:00Z",
+  "generatedAt": "2026-12-22T04:47:53.707Z",
   "title": "Design System: Koustav Singh Portfolio",
   "extensions": {
     "colorMeta": {
@@ -392,7 +392,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Taxi-yellow pill. Used once: 'Email me' in the header.",
+      "description": "Taxi-yellow pill reserved for a chosen action.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email me</a>",
       "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; background: var(--primary, #f2c230); color: var(--primary-foreground, #1c1a17); padding: 6px 14px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { filter: brightness(1.05); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring, #6b4d00); outline-offset: 2px; }"
     },
@@ -432,9 +432,9 @@
       "name": "Tab Nav",
       "kind": "nav",
       "refersTo": "tab-active",
-      "description": "Three pill tabs; the active one carries a yellow-tinted pill with a yellow hairline ring.",
-      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab ds-tab--active\" aria-current=\"page\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>home</a><a class=\"ds-tab\" href=\"#\">projects</a><a class=\"ds-tab\" href=\"#\">experience</a></nav>",
-      "css": ".ds-tabs { display: flex; gap: 4px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-tab { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 6px 12px; font-size: 15px; color: var(--muted-foreground, #54514a); text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab:hover { color: var(--foreground, #1c1a17); } .ds-tab:focus-visible { outline: 2px solid var(--ring, #6b4d00); } .ds-tab--active { font-weight: 500; color: var(--foreground, #1c1a17); background: rgb(242 194 48 / 0.15); box-shadow: inset 0 0 0 1px rgb(242 194 48 / 0.4); } .ds-tab--active svg { color: var(--taxi-ink, #6b4d00); }"
+      "description": "Five navigation tabs with a yellow tint and a hairline border on the active page.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab ds-tab--active\" aria-current=\"page\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>home</a><a class=\"ds-tab\" href=\"#\">projects</a><a class=\"ds-tab\" href=\"#\">experience</a><a class=\"ds-tab\" href=\"#\">community</a><a class=\"ds-tab\" href=\"#\">blog</a></nav>",
+      "css": ".ds-tabs { display: flex; overflow-x: auto; gap: 4px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-tab { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 8px 12px; font-size: 15px; color: var(--muted-foreground, #54514a); text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab:hover { color: var(--foreground, #1c1a17); } .ds-tab:focus-visible { outline: 2px solid var(--ring, #6b4d00); } .ds-tab--active { font-weight: 600; color: var(--taxi-ink, #6b4d00); background: rgb(242 194 48 / 0.15); border: 1px solid rgb(242 194 48 / 0.3); } .ds-tab--active svg { color: var(--taxi-ink, #6b4d00); }"
     },
     {
       "name": "Project Face-out Card",
@@ -465,8 +465,8 @@
       "kind": "custom",
       "refersTo": "wire",
       "description": "A short sagging hairline, the tram wire, separating section groups.",
-      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 112 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 2 Q56 13 111 2\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\"/></svg>",
-      "css": ".ds-wire { display: block; width: 112px; height: 12px; margin: 48px auto 0; color: var(--muted-foreground, #54514a); opacity: 0.4; }"
+      "html": "<svg class=\"ds-wire\" viewBox=\"0 0 112 12\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"2\" cy=\"2\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"110\" cy=\"2\" r=\"1.5\" fill=\"currentColor\"/><path d=\"M2 2 Q56 13 110 2\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\"/></svg>",
+      "css": ".ds-wire { display: block; width: 112px; height: 12px; margin: 32px auto -8px; color: var(--muted-foreground, #54514a); opacity: 0.6; }"
     }
   ],
   "narrative": {
@@ -523,19 +523,19 @@
       }
     ],
     "dos": [
-      "Do keep taxi yellow (#f2c230) to live, active or chosen states, plus the one header \"Email me\" action.",
+      "Do keep taxi yellow (#f2c230) to live, active or chosen states.",
       "Do use taxi-ink (#6b4d00 on paper) for any accent-colored text or icon in light theme.",
       "Do set dates, times, durations and counts in tabular numerals.",
       "Do separate section groups with the sagging Wire and list rows with 1px hairlines.",
       "Do make every tappable chip, tab and button a full pill, and every container 16px.",
-      "Do keep motion to the grammar: one wire sway on load, the sliding tab indicator, the pulsing live dot, and values that snap. Everything flattens under prefers-reduced-motion.",
+      "Do keep motion to the grammar: one wire sway on load, the sliding tab indicator, the pulsing live dot, and values that snap.",
       "Do let a live widget disappear entirely when its data is unavailable."
     ],
     "donts": [
       "Don't add box-shadows or hover lifts; the system is flat.",
       "Don't introduce a second accent hue, cool greys, pure black or pure white.",
       "Don't use yellow to decorate or to highlight static facts.",
-      "Don't add a starfield or moon to the sky, or swap the Kolkata scene for a generic night.",
+      "Don't drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired header his own.",
       "Don't open a page with a centred hero, big name and three buttons.",
       "Don't add a second typeface or all-caps labels above headings.",
       "Don't run anything but the sky band full-bleed."
