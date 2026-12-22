@@ -24,11 +24,11 @@ export default function CommunityPage() {
   return (
     <>
       <Section title="Community" note="organising, building and running events in kolkata and beyond ^_^">
-        <ul className="-mx-3 space-y-1">
+        <ul className="-mx-3 divide-y divide-border">
           {leadership.map((role) => {
             const body = (
               <>
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <p className="min-w-0 text-[15px]">
                     <span className="font-medium">{role.title}</span>{" "}
                     <span className="text-muted-foreground">
@@ -86,7 +86,7 @@ export default function CommunityPage() {
         <ul className="divide-y divide-border border-y border-border">
           {achievements.map((a) => (
             <li key={a.title} className="py-3.5">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <p className="min-w-0 font-medium">{a.title}</p>
                 <span className={rowMeta}>{a.date}</span>
               </div>

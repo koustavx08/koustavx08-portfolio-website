@@ -1,5 +1,6 @@
-import Image from "next/image"
-import { FileText } from "lucide-react"
+import { Portrait } from "@/components/portrait"
+import { KolkataSky } from "@/components/kolkata-sky"
+import { Cloud, CloudRain, FileText, Sun } from "lucide-react"
 import { LiveClock } from "@/components/live-clock"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { TabNav } from "@/components/tab-nav"
@@ -30,91 +31,16 @@ async function getWeather() {
   }
 }
 
-// Deterministic so server and client agree.
-const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 1440, y: (i * 53) % 260, len: 14 + (i % 4) * 4 }))
-
-// Old north-Kolkata rooftops: flat roofs, water tanks, antenna poles. Drawn in the page colour, so the
-// city rises out of the ground and the sky fades down into it.
-const ROOFS = (() => {
-  const parts: string[] = []
-  let x = -20
-  let i = 0
-  while (x < 1460) {
-    const w = 46 + ((i * 37) % 70)
-    const top = 190 + ((i * 29) % 14)
-    parts.push(`M${x} 212 V${top} H${x + w} V212 Z`)
-    if (i % 3 === 0) parts.push(`M${x + 10} ${top} v-8 h14 v8 Z`)
-    if (i % 4 === 1) parts.push(`M${x + w - 6} ${top} v-16 h2 v16 Z`)
-    x += w
-    i++
-  }
-  return parts.join(" ")
-})()
-
-/** Sky over Kolkata (night or day with the theme), strung with tram catenary, fading through the rooftops into the page. */
-function Sky({ rain, cloud }: { rain: boolean; cloud: boolean }) {
-  return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-[212px] overflow-hidden" aria-hidden>
-      {/* night sky in the dark theme, hazy Kolkata day in the light theme */}
-      <div className="absolute inset-0 hidden bg-[linear-gradient(to_bottom,#0b0e1c,#141a30_45%,#232842_80%)] dark:block" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#8fa6b8,#c2c6c0_45%,#e3cf9f_80%)] dark:hidden" />
-      {cloud && <div className="absolute inset-0 bg-[#6b6a70] opacity-25 mix-blend-multiply" />}
-
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 212" preserveAspectRatio="xMidYMin slice">
-        {rain && (
-          <g className="rain" stroke="#dfe6ee" strokeOpacity="0.28" strokeWidth="1">
-            {RAIN.map((r, i) => (
-              <line key={i} x1={r.x} y1={r.y - 260} x2={r.x - 4} y2={r.y - 260 + r.len} />
-            ))}
-            {RAIN.map((r, i) => (
-              <line key={`b${i}`} x1={r.x} y1={r.y} x2={r.x - 4} y2={r.y + r.len} />
-            ))}
-          </g>
-        )}
-        <g
-          className="wire-sway text-[#0e0d12] opacity-80 dark:text-[#9a9284] dark:opacity-40"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-        >
-          {/* feeder wires */}
-          <path d="M -20 62 Q 520 92 1080 66 T 1460 74" strokeWidth="0.8" />
-          <path d="M -20 74 Q 400 98 900 80 T 1460 68" strokeWidth="0.7" />
-          {/* the tram's contact wire pair, with droppers between */}
-          <path d="M -20 82 Q 720 124 1460 82" strokeWidth="2.6" />
-          <path d="M -20 94 Q 720 136 1460 94" strokeWidth="1.8" />
-          {[0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82, 0.94].map((t) => {
-            const x = (1 - t) ** 2 * -20 + 2 * t * (1 - t) * 720 + t ** 2 * 1460
-            const y = 82 * (1 - t) ** 2 + 2 * t * (1 - t) * 124 + 82 * t ** 2
-            return <line key={t} x1={x} y1={y} x2={x} y2={y + 12} strokeWidth="0.9" />
-          })}
-          {/* span wires out to poles past the edges */}
-          <path d="M 1200 52 L 1290 132" strokeWidth="1" />
-          <path d="M 150 52 L 70 134" strokeWidth="1" />
-        </g>
-        {/* trolley contact point: the one live thing in the sky, a crisp spark */}
-        <g className="live-dot" stroke="#f2c230" strokeWidth="1.4" strokeLinecap="round">
-          <circle cx="868" cy="102.2" r="2.6" fill="#f2c230" stroke="none" />
-          <path d="M868 94.5v-4M868 110v4M860.3 102.2h-4M875.7 102.2h4M862.6 96.8l-2.6-2.6M873.4 96.8l2.6-2.6" />
-        </g>
-        <path d={ROOFS} className="fill-background" />
-      </svg>
-
-      {/* soft landing into the page */}
-      <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-background" />
-    </div>
-  )
-}
-
 const controlClass =
-  "grid size-8 place-items-center rounded-lg bg-foreground/85 text-background shadow-[0_2px_8px_-2px_rgb(0_0_0/0.4)] transition hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  "grid size-9 place-items-center rounded-xl border border-foreground/25 bg-background text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 export async function SiteHeader() {
   const weather = await getWeather()
+  const WeatherIcon = weather?.rain ? CloudRain : weather?.cloud ? Cloud : Sun
 
   return (
     <header className="relative">
-      <Sky rain={!!weather?.rain} cloud={!!weather?.cloud} />
+      <KolkataSky rain={!!weather?.rain} cloud={!!weather?.cloud} />
 
       <div className="absolute top-3 right-3 z-10 flex gap-2 sm:top-4 sm:right-5">
         <a href={DATA.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open resume (PDF)" title="Resume" className={controlClass}>
@@ -124,37 +50,35 @@ export async function SiteHeader() {
       </div>
 
       <div className="relative mx-auto max-w-2xl px-5">
-        <p className="flex min-h-8 flex-wrap items-center gap-x-2 pt-3 pr-24 text-[13px] tabular-nums sm:pt-4 sm:pr-0">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="live-dot size-1.5 rounded-full bg-primary" aria-hidden />
+        <div className="flex h-[60px] items-center gap-2 pr-20 text-xs min-[360px]:gap-3 min-[360px]:text-[13px] font-medium tabular-nums sm:h-[68px] sm:gap-4">
+          <span className="inline-flex items-center gap-2">
+            <span className="live-dot size-2 rounded-full bg-primary" aria-hidden />
             Kolkata
           </span>
-          {weather && (
-            <>
-              <span aria-hidden className="opacity-50">·</span>
-              <span>
-                {weather.temp}°C, {weather.label}
-              </span>
-            </>
-          )}
-          <span aria-hidden className="opacity-50">·</span>
           <LiveClock />
-        </p>
+          {weather && (
+            <span className="inline-flex items-center gap-1.5 border-l border-current/30 pl-2 min-[360px]:pl-3 sm:pl-4" title={weather.label}>
+              <WeatherIcon className="size-4" aria-hidden />
+              {weather.temp}°C<span className="max-sm:sr-only"> {weather.label}</span>
+            </span>
+          )}
+        </div>
 
-        <div className="mt-[88px] flex items-center gap-4 sm:mt-[96px]">
-          <Image
-            src={DATA.avatarUrl}
-            alt={DATA.name}
-            width={64}
-            height={64}
-            priority
-            className="size-16 shrink-0 rounded-full bg-card object-cover ring-2 ring-background"
-          />
-          <div className="min-w-0">
-            <h1 className="text-xl font-semibold tracking-[-0.02em]">{DATA.name}</h1>
-            <p className="text-sm">
-              <span className="font-medium">@{DATA.handle}</span> <span className="opacity-75">· {DATA.headline}</span>
-            </p>
+        <div className="flex items-start gap-4 pt-[104px] sm:pt-24">
+          <Portrait />
+          <div className="min-w-0 pt-2">
+            <div className="flex flex-wrap items-baseline gap-x-2.5">
+              <h1 className="text-xl min-[390px]:text-2xl font-semibold tracking-[-0.025em]">{DATA.name}</h1>
+              <a
+                href={DATA.contact.social.GitHub.url}
+                className="text-sm text-muted-foreground transition-colors hover:text-taxi-ink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @{DATA.handle}
+              </a>
+            </div>
+            <p className="mt-0.5 text-sm text-pretty text-muted-foreground sm:text-[15px]">{DATA.headline}</p>
           </div>
         </div>
 

@@ -38,13 +38,13 @@
   --secondary: #26231f;
   --secondary-foreground: #ece6da;
   --muted: #26231f;
-  --muted-foreground: #a39b8e;
+  --muted-foreground: #b5ad9f;
   --accent: #26231f;
   --accent-foreground: #ece6da;
   --destructive: #f2867c;
   --destructive-foreground: #161412;
-  --border: #2e2a25;
-  --input: #2e2a25;
+  --border: #3a352f;
+  --input: #3a352f;
   --ring: #f2c230;
   --taxi-ink: #f2c230;
 }
@@ -92,6 +92,13 @@
     scroll-behavior: smooth;
     scrollbar-color: var(--border) var(--background);
   }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:enabled {
+    cursor: pointer;
+  }
   button {
     text-transform: inherit;
   }
@@ -106,6 +113,31 @@
   a {
     text-underline-offset: 3px;
   }
+}
+
+/* Keep the city on the same horizon as the portrait at every width. */
+.kolkata-sky {
+  background: linear-gradient(#9bbbd6, #d9d9cb 47%, #ffdfac 72%);
+}
+.dark .kolkata-sky {
+  background: linear-gradient(#13172f, #33345b 32%, #805786 51%, #ef8c78 68%, #ffbe89 78%);
+}
+.kolkata-sky svg {
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (width < 1440px) {
+  .kolkata-sky svg {
+    /* At tablet widths pin the right edge of the 1440px artwork. */
+    left: max(68%, calc(100% - 331px));
+    transform: translateX(-1109px);
+  }
+}
+.kolkata-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 70%, var(--background) 86%);
 }
 
 /* Live dot: the one thing that is allowed to pulse. */
@@ -130,8 +162,8 @@
 }
 
 @keyframes rain-fall {
-  from { transform: translateY(-40%); }
-  to { transform: translateY(0); }
+  from { transform: translateY(0); }
+  to { transform: translateY(212px); }
 }
 .rain {
   animation: rain-fall 0.6s linear infinite;

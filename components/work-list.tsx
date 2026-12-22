@@ -9,7 +9,7 @@ export function WorkList({ roles, open = 0 }: { roles: WorkExperience[]; open?: 
       {roles.map((role, i) => (
         <li key={`${role.company}-${role.title}`}>
           <details className="group" open={i < open}>
-            <summary className="flex cursor-pointer items-start gap-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <summary className="grid cursor-pointer grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 py-4 transition-colors hover:text-taxi-ink sm:grid-cols-[1fr_auto_auto] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <div className="min-w-0 flex-1">
                 <p className="font-medium">
                   {role.title} <span className="text-muted-foreground">at</span>{" "}
@@ -33,16 +33,16 @@ export function WorkList({ roles, open = 0 }: { roles: WorkExperience[]; open?: 
                 </p>
                 <p className="mt-0.5 text-[13px] text-muted-foreground">{role.location}</p>
               </div>
-              <div className="shrink-0 text-right text-[13px] tabular-nums text-muted-foreground">
+              <div className="col-start-1 flex flex-wrap gap-x-2 text-[13px] sm:col-start-auto sm:block sm:text-right tabular-nums text-muted-foreground">
                 <p>{formatDateRange(role.start, role.end)}</p>
                 <p>{formatDuration(role.start, role.end)}</p>
               </div>
               <ChevronDown
-                className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+                className="col-start-2 row-start-1 mt-1 size-4 sm:col-start-3 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
                 aria-hidden
               />
             </summary>
-            <ul className="max-w-[64ch] list-disc space-y-1.5 pb-5 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-border">
+            <ul className="max-w-[64ch] list-disc space-y-1.5 pb-5 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-muted-foreground/70">
               {role.bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}

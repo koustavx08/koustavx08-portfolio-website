@@ -41,6 +41,7 @@ export interface ProjectLink {
 export interface Project {
   title: string
   description: string
+  preview?: string
   technologies: string[]
   links: ProjectLink[]
 }

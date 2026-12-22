@@ -1,3 +1,4 @@
+import { Section } from "@/components/section"
 import { Github } from "lucide-react"
 import { ContributionGrid, type Day } from "@/components/contribution-grid"
 import { DATA } from "@/data/resume"
@@ -83,8 +84,8 @@ export async function GithubGraph() {
   if (!data || data.days.length === 0) return null
 
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+    <Section title="Right now" note="live from github, yes i actually commit ;)">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
         <a
           href={DATA.contact.social.GitHub.url}
           target="_blank"
@@ -98,6 +99,6 @@ export async function GithubGraph() {
         </span>
       </div>
       <ContributionGrid days={data.days} total={data.total} />
-    </div>
+    </Section>
   )
 }

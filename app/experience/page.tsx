@@ -26,7 +26,7 @@ export default function ExperiencePage() {
       <Section title="Education">
         <ul className="space-y-4">
           {DATA.education.map((e) => (
-            <li key={`${e.school}-${e.degree}`} className="flex items-baseline justify-between gap-4">
+            <li key={`${e.school}-${e.degree}`} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <div className="min-w-0">
                 <p className="font-medium">{e.degree}</p>
                 <p className="text-sm text-muted-foreground">

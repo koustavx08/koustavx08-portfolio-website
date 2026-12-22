@@ -15,5 +15,5 @@ export function LiveClock() {
     return () => clearInterval(id)
   }, [])
 
-  return <time className="inline-block min-w-[4.5em]">{now ?? " "}</time>
+  return <time className="inline-block min-w-[4.5em] whitespace-nowrap">{now ?? " "}</time>
 }

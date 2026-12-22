@@ -16,14 +16,15 @@ const recentRoles = [...DATA.work]
   .slice(0, 3)
 
 const moreLink =
-  "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+  "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-taxi-ink"
 
 export default function Home() {
   return (
     <>
       <Section title="About">
         <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
-          <p>{DATA.summary}</p>
+          <p className="text-base leading-relaxed text-pretty text-foreground">{DATA.intro}</p>
+          <p className="text-pretty">{DATA.summary}</p>
           <p>
             Reach me at{" "}
             <a href={`mailto:${DATA.contact.email}`} className={linkClass}>
@@ -38,33 +39,26 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section title="Find me">
-        <ul className="flex flex-wrap gap-2">
+      <section className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 min-[350px]:gap-x-4">
+        <h2 className="text-lg font-semibold tracking-[-0.02em]">Find me</h2>
+        <ul className="flex flex-wrap gap-1.5 sm:gap-2">
           {socials.map((s) => (
             <li key={s.name}>
               <a
                 href={s.url}
                 target={s.url.startsWith("http") ? "_blank" : undefined}
                 rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label={s.name}
+                title={s.name}
                 className={chipClass}
               >
-                <s.icon className="size-3.5" aria-hidden />
-                {s.name}
+                <s.icon className="size-4" aria-hidden />
+                <span className="hidden sm:inline">{s.name}</span>
               </a>
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Wire />
-
-      <Section title="Right now" note="live from github, yes i actually commit ;)">
-        <GithubGraph />
-      </Section>
-
-      <Section title="Stack" note="the usual suspects.">
-        <StackWall />
-      </Section>
+      </section>
 
       <Wire />
 
@@ -76,9 +70,9 @@ export default function Home() {
       </Section>
 
       <Section title="Lately" note="where i've been building lately.">
-        <ul className="space-y-3">
+        <ul className="divide-y divide-border border-y">
           {recentRoles.map((role) => (
-            <li key={`${role.company}-${role.title}`} className="flex items-baseline justify-between gap-4 text-[15px]">
+            <li key={`${role.company}-${role.title}`} className="flex flex-col gap-1 py-3 text-[15px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <span className="min-w-0">
                 <span className="font-medium">{role.title}</span>{" "}
                 <span className="text-muted-foreground">
@@ -105,6 +99,14 @@ export default function Home() {
         <Link href="/experience" className={moreLink}>
           Full experience <ArrowRight className="size-3.5" aria-hidden />
         </Link>
+      </Section>
+
+      <Wire />
+
+      <GithubGraph />
+
+      <Section title="Stack" note="the usual suspects.">
+        <StackWall />
       </Section>
 
       <Wire />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Section, Wire } from "@/components/section"
+import { Section } from "@/components/section"
 import { ProjectFaceOut, ProjectSpines } from "@/components/projects"
 import { OssContributions } from "@/components/oss-contributions"
 import { DATA } from "@/data/resume"
@@ -19,7 +19,6 @@ export default function ProjectsPage() {
       <div className="mt-8">
         <ProjectSpines projects={rest} />
       </div>
-      <Wire />
       <OssContributions />
     </>
   )

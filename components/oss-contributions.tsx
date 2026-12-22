@@ -1,5 +1,5 @@
 import { GitMerge, GitPullRequest, Star } from "lucide-react"
-import { Section } from "@/components/section"
+import { Section, Wire } from "@/components/section"
 import { LinkPreview } from "@/components/link-preview"
 import { DATA } from "@/data/resume"
 
@@ -87,49 +87,52 @@ export async function OssContributions() {
   const open = all.length - merged
 
   return (
-    <Section
-      title="Open source"
-      note={`${merged} merged · ${open} open across ${repos.length} projects i don't maintain. live from github :)`}
-    >
-      <ul className="space-y-6">
-        {repos.map((repo) => (
-          <li key={repo.name}>
-            <div className="flex items-baseline justify-between gap-3">
-              <LinkPreview href={repo.url} className="min-w-0 truncate font-medium hover:text-taxi-ink">
-                {repo.name}
-              </LinkPreview>
-              <span className="inline-flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
-                <Star className="size-3.5" aria-hidden />
-                {compact.format(repo.stars)}
-              </span>
-            </div>
-            <ul className="mt-2 divide-y divide-border border-y border-border">
-              {repo.prs.map((pr) => (
-                <li key={pr.url}>
-                  <a
-                    href={pr.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-3 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    {pr.merged ? (
-                      <GitMerge className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="Merged" />
-                    ) : (
-                      <GitPullRequest className="mt-0.5 size-4 shrink-0 text-taxi-ink" aria-label="Open" />
-                    )}
-                    <span className="min-w-0 flex-1 text-[15px] leading-snug group-hover:text-taxi-ink">{pr.title}</span>
-                    <span className="shrink-0 text-right text-[13px] text-muted-foreground tabular-nums">
-                      <span className={pr.merged ? "" : "text-taxi-ink"}>{pr.merged ? "merged" : "open"}</span>
-                      <span className="hidden sm:inline"> · {day.format(new Date(pr.date))}</span>
-                      <span className="block">#{pr.number}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </Section>
+    <>
+      <Wire />
+      <Section
+        title="Open source"
+        note={`${merged} merged · ${open} open across ${repos.length} projects i don't maintain. live from github :)`}
+      >
+        <ul className="space-y-6">
+          {repos.map((repo) => (
+            <li key={repo.name}>
+              <div className="flex items-baseline justify-between gap-3">
+                <LinkPreview href={repo.url} className="min-w-0 truncate font-medium hover:text-taxi-ink">
+                  {repo.name}
+                </LinkPreview>
+                <span className="inline-flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
+                  <Star className="size-3.5" aria-hidden />
+                  {compact.format(repo.stars)}
+                </span>
+              </div>
+              <ul className="mt-2 divide-y divide-border border-y border-border">
+                {repo.prs.map((pr) => (
+                  <li key={pr.url}>
+                    <a
+                      href={pr.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-3 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {pr.merged ? (
+                        <GitMerge className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="Merged" />
+                      ) : (
+                        <GitPullRequest className="mt-0.5 size-4 shrink-0 text-taxi-ink" aria-label="Open" />
+                      )}
+                      <span className="min-w-0 flex-1 text-[15px] leading-snug group-hover:text-taxi-ink">{pr.title}</span>
+                      <span className="shrink-0 text-right text-[13px] text-muted-foreground tabular-nums">
+                        <span className={pr.merged ? "" : "text-taxi-ink"}>{pr.merged ? "merged" : "open"}</span>
+                        <span className="hidden sm:inline"> · {day.format(new Date(pr.date))}</span>
+                        <span className="block">#{pr.number}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   )
 }

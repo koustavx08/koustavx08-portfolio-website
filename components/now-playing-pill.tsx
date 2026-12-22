@@ -91,7 +91,7 @@ export function NowPlayingPill() {
         initial={{ opacity: 0, y: 16, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         style={{ borderRadius: 20 }}
-        className="fixed right-3 bottom-3 z-40 max-w-[calc(100vw-1.5rem)] overflow-hidden border border-border bg-card/95 text-xs shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] backdrop-blur sm:right-5 sm:bottom-5"
+        className="fixed right-3 bottom-3 z-40 max-w-[calc(100vw-1.5rem)] overflow-hidden border border-border bg-card/95 text-xs sm:right-5 sm:bottom-5"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {open ? (
@@ -135,7 +135,7 @@ export function NowPlayingPill() {
                       style={{ width: `${(elapsed / track.duration!) * 100}%` }}
                     />
                   </div>
-                  <div className="mt-1 flex justify-between text-[11px] text-muted-foreground tabular-nums">
+                  <div className="mt-1 flex justify-between text-xs text-muted-foreground tabular-nums">
                     <span>{clock(elapsed)}</span>
                     <span>{clock(track.duration!)}</span>
                   </div>
@@ -161,11 +161,11 @@ export function NowPlayingPill() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex max-w-[22rem] cursor-pointer items-center gap-2 py-1.5 pr-3.5 pl-2 text-left focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex size-10 max-w-[22rem] cursor-pointer items-center justify-center gap-2 text-left sm:h-auto sm:w-auto sm:py-1.5 sm:pr-3.5 sm:pl-2 focus-visible:outline-2 focus-visible:outline-ring"
             >
               <SpotifyMark />
               {track.playing && <span className="live-dot size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />}
-              <span className="min-w-0 truncate">
+              <span className="hidden min-w-0 truncate sm:block">
                 <span className="text-muted-foreground">{label} · </span>
                 <span className="font-medium">{track.title}</span>
                 <span className="text-muted-foreground"> · {track.artist}</span>

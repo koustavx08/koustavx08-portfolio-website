@@ -25,7 +25,7 @@ export default async function BlogPage() {
           .
         </p>
       ) : (
-        <ul className="-mx-3 space-y-1">
+        <ul className="-mx-3 divide-y divide-border">
           {posts.map((post) => (
             <li key={post.url}>
               <a
@@ -41,7 +41,7 @@ export default async function BlogPage() {
                     alt=""
                     width={112}
                     height={80}
-                    className="hidden h-20 w-28 shrink-0 rounded-lg bg-muted object-cover sm:block"
+                    className="size-16 shrink-0 rounded-lg bg-muted object-cover sm:h-20 sm:w-28"
                   />
                 )}
                 <div className="min-w-0">
@@ -55,7 +55,7 @@ export default async function BlogPage() {
                   {post.excerpt && (
                     <p className="mt-1 line-clamp-2 max-w-[64ch] text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                   )}
-                  <p className="mt-2 text-[13px] text-muted-foreground tabular-nums">
+                  <p className="mt-2 text-[13px] [overflow-wrap:anywhere] text-muted-foreground tabular-nums">
                     {day.format(new Date(post.date))} · {post.minutes} min read
                     {post.tags.length > 0 && <span className="hidden sm:inline"> · {post.tags.slice(0, 3).map((t) => `#${t}`).join(" ")}</span>}
                   </p>

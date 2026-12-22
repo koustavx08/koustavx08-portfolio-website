@@ -19,8 +19,9 @@ export const DATA = {
   location: "Kolkata, India",
   headline: "Full-Stack Software Engineer & Web3 Developer",
   description: "Building scalable, user-centric web & AI products that actually ship.",
+  intro: "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI.",
   summary:
-    "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI. As Co-founder of akipoly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",
+    "As Co-founder of akipoly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",
   avatarUrl: "https://avatars.githubusercontent.com/u/188374553?v=4",
   resumeUrl: "/resume.pdf",
 
@@ -164,6 +165,7 @@ export const DATA = {
   projects: [
     {
       title: "RecoverAI",
+      preview: "/previews/recoverai-demo-vercel-app.webp",
       description:
         "AI-assisted revenue recovery for failed and abandoned payments: works out why each payment failed, picks a bounded recovery action, and verifies the result. Ships as a CLI (npx recoverai) and a Next.js merchant dashboard.",
       technologies: ["TypeScript", "Next.js", "Claude API", "Prisma", "SQLite", "Razorpay"],
@@ -175,6 +177,7 @@ export const DATA = {
     },
     {
       title: "SynthaMint Platform",
+      preview: "/previews/synthamint-platform-vercel-app.webp",
       description: "AI-powered NFT minting platform transforming creative ideas into unique digital assets.",
       technologies: ["TypeScript", "Next.js", "IPFS", "Solidity"],
       links: [
@@ -184,6 +187,7 @@ export const DATA = {
     },
     {
       title: "Signal",
+      preview: "/previews/signal-bbzp-onrender-com.webp",
       description:
         "AI research desk for NSE-listed stocks: a team of agents commits to probability forecasts, ties every claim to a verified source passage, and quarantines unverified or poisoned inputs. Paper trading only. Built at the PromptWaves hackathon.",
       technologies: ["Python", "FastAPI", "Rust", "React", "TypeScript", "NVIDIA NIM", "SQLite"],
@@ -211,6 +215,7 @@ export const DATA = {
     },
     {
       title: "ATScribe",
+      preview: "/previews/atscribe-vercel-app.webp",
       description: "Production-ready MERN app for creating ATS-optimized resumes using AI.",
       technologies: ["TypeScript", "React", "Node.js", "MongoDB"],
       links: [
