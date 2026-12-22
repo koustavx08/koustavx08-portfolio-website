@@ -18,7 +18,7 @@ export const DATA = {
   url: "https://koustavx08.vercel.app",
   location: "Kolkata, India",
   headline: "Full-Stack Software Engineer & Web3 Developer",
-  description: "Building scalable, user-centric web & AI products that actually ship.",
+  description: "Koustav Singh is a full-stack software engineer and Web3 developer in Kolkata, India. Explore his AI projects, work experience and developer communities.",
   intro: "I'm a full-stack engineer and product builder based in Kolkata, India, working across the MERN stack, Web3, and applied AI.",
   summary:
     "As Co-founder of akipoly and Technical Co Head at Samarth TMSL, I build production software end-to-end: from AI-driven SaaS platforms and smart-contract integrations to systems serving hundreds of active users. Outside of shipping code, I lead and mentor across several developer communities in India.",

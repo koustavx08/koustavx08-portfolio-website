@@ -1,13 +1,11 @@
-import type { Metadata } from "next"
+import { StructuredData } from "@/components/structured-data"
+import { pageMetadata } from "@/lib/seo"
 import { Section } from "@/components/section"
 import { WorkList } from "@/components/work-list"
 import { DATA } from "@/data/resume"
 import { parseDateLabel, formatDateRange } from "@/lib/date"
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description: `Roles and education of ${DATA.name}.`,
-}
+export const metadata = pageMetadata("/experience")
 
 const byStartDesc = <T extends { start?: string }>(a: T, b: T) =>
   parseDateLabel(b.start ?? "0").getTime() - parseDateLabel(a.start ?? "0").getTime()
@@ -39,6 +37,7 @@ export default function ExperiencePage() {
           ))}
         </ul>
       </Section>
+      <StructuredData path="/experience" />
     </>
   )
 }

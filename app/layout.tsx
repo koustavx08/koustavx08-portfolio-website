@@ -14,13 +14,9 @@ const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schi
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
-  title: {
-    default: `${DATA.name} | ${DATA.headline}`,
-    template: `%s | ${DATA.name}`,
-  },
-  description: DATA.description,
-  keywords: ["Full-Stack Developer", "MERN", "Web3", "React", "Next.js", "TypeScript", "Solidity", "AI"],
-  authors: [{ name: DATA.name }],
+  applicationName: DATA.name,
+  authors: [{ name: DATA.name, url: DATA.url }],
+  creator: DATA.name,
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -29,20 +25,6 @@ export const metadata: Metadata = {
     ],
     shortcut: "/icon-light-32x32.png",
     apple: "/apple-icon.png",
-  },
-  openGraph: {
-    title: `${DATA.name} | ${DATA.headline}`,
-    description: DATA.description,
-    url: DATA.url,
-    siteName: `${DATA.name} Portfolio`,
-    images: [{ url: DATA.avatarUrl }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${DATA.name} | ${DATA.headline}`,
-    description: DATA.description,
-    images: [DATA.avatarUrl],
   },
 }
 
@@ -62,6 +44,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
+        <link rel="describedby" href="/agent.md" type="text/markdown" />
+      </head>
       <body className={`${schibsted.variable} font-sans antialiased`}>
         <a
           href="#main-content"

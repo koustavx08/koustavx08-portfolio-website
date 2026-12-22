@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/structured-data"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { LinkPreview } from "@/components/link-preview"
@@ -9,6 +11,8 @@ import { ContactSection } from "@/components/contact-section"
 import { DATA } from "@/data/resume"
 import { testimonials } from "@/data/testimonials"
 import { parseDateLabel, formatDateRange } from "@/lib/date"
+
+export const metadata = pageMetadata("/")
 
 const socials = Object.values(DATA.contact.social)
 const recentRoles = [...DATA.work]
@@ -134,6 +138,7 @@ export default function Home() {
       <Wire />
 
       <ContactSection />
+      <StructuredData path="/" />
     </>
   )
 }

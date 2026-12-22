@@ -1,13 +1,11 @@
-import type { Metadata } from "next"
+import { StructuredData } from "@/components/structured-data"
+import { pageMetadata } from "@/lib/seo"
 import { Section } from "@/components/section"
 import { ProjectFaceOut, ProjectSpines } from "@/components/projects"
 import { OssContributions } from "@/components/oss-contributions"
 import { DATA } from "@/data/resume"
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: `Things ${DATA.name} has built and shipped.`,
-}
+export const metadata = pageMetadata("/projects")
 
 export default function ProjectsPage() {
   const [lead, ...rest] = DATA.projects
@@ -20,6 +18,7 @@ export default function ProjectsPage() {
         <ProjectSpines projects={rest} />
       </div>
       <OssContributions />
+      <StructuredData path="/projects" />
     </>
   )
 }
