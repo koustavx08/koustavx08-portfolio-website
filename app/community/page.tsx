@@ -8,10 +8,12 @@ import { parseDateLabel, formatDateRange } from "@/lib/date"
 
 export const metadata = pageMetadata("/community")
 
-const byStartDesc = <T extends { start?: string }>(a: T, b: T) =>
-  parseDateLabel(b.start ?? "0").getTime() - parseDateLabel(a.start ?? "0").getTime()
+const time = (label?: string) => parseDateLabel(label ?? "0").getTime()
 
-const leadership = [...DATA.leadership].sort(byStartDesc)
+// Ongoing roles first ("Present" parses as the max date), then past roles by when they ended.
+const leadership = [...DATA.leadership].sort(
+  (a, b) => time(b.end) - time(a.end) || time(b.start) - time(a.start),
+)
 const achievements = [...DATA.achievements].sort(
   (a, b) => parseDateLabel(b.sortDate).getTime() - parseDateLabel(a.sortDate).getTime(),
 )
