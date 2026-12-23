@@ -319,7 +319,7 @@ export const DATA = {
       organization: "DropoutHacks",
       url: "https://dropouthacks.tech",
       start: "2026-01",
-      end: "Present",
+      end: "2026-03",
       description: "Hackathon organization, sponsor outreach, event planning, and community coordination for 3,000+ participants.",
       highlights: ["3,000+ Participants"],
     },
