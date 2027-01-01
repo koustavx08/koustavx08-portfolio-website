@@ -498,7 +498,7 @@
       },
       {
         "name": "The One Family Rule",
-        "body": "One typeface. Hierarchy comes from four size steps (24 / 18 / 15 / 13px) and three weights (600 / 500 / 400), never from a second face or from all-caps labels.",
+        "body": "One typeface for the interface: Schibsted Grotesk. Caveat is the single exception, only for the handwritten margin notes (.hand-note). Hierarchy comes from four size steps (24 / 18 / 15 / 13px) and three weights (600 / 500 / 400), never from a second face or from all-caps labels.",
         "section": "typography"
       },
       {
@@ -537,7 +537,7 @@
       "Don't use yellow to decorate or to highlight static facts.",
       "Don't drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired header his own.",
       "Don't open a page with a centred hero, big name and three buttons.",
-      "Don't add a second typeface or all-caps labels above headings.",
+      "Don't add a typeface beyond Schibsted Grotesk and the Caveat hand notes, set interface text in Caveat, or put all-caps labels above headings.",
       "Don't run anything but the sky band full-bleed."
     ]
   }

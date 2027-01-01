@@ -57,6 +57,12 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.333
+  note:
+    fontFamily: "Caveat, cursive"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "0"
 rounded:
   cell: "2px"
   lg: "12px"
@@ -128,7 +134,7 @@ components:
 <!-- impeccable:design-map -->
 Name: Koustav Singh Portfolio
 Colors: primary: taxi-yellow #f2c230; neutral: charcoal #161412; error: signal-red #b3261e; primary: taxi-ink #6b4d00; neutral: charcoal-card #1e1c19; neutral: charcoal-raised #26231f (+10 more in the sidecar)
-Fonts: Schibsted Grotesk (display, headline, title, body, body-sm, meta, badge)
+Fonts: Schibsted Grotesk (display, headline, title, body, body-sm, meta, badge); Caveat (note)
 Spacing: chip-gap 8px, row 14px, stack 16px, gutter 20px, card 20px, card-wide 24px, section-first 40px, section 48px
 Radius: cell 2px, lg 12px, xl 16px, full 9999px
 North Star: "Tram Wire Dusk"
@@ -136,7 +142,7 @@ Rules:
 - The Taxi Rule. Taxi yellow marks only what is live, active or chosen.
 - The Taxi-Ink Rule. Yellow never sets text on paper.
 - The Warm Ground Rule. No pure black, pure white or cool grey.
-- The One Family Rule. One typeface.
+- The One Family Rule. One typeface for the interface: Schibsted Grotesk. Caveat is the single exception, only for the handwritten margin notes (.hand-note).
 - The Snap Numerals Rule. Every number that changes or lines up (time, temperature, dates, durations, contribution counts, phone number) is set in tabular numerals, so values snap in place instead of jittering.
 - The One Column Rule. Only the sky goes edge to edge.
 - The No-Shadow Rule. Surfaces never cast shadows, at rest or on hover.
@@ -147,7 +153,7 @@ Don't:
 - Don't use yellow to decorate or to highlight static facts.
 - Don't drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired header his own.
 - Don't open a page with a centred hero, big name and three buttons.
-- Don't add a second typeface or all-caps labels above headings.
+- Don't add a typeface beyond Schibsted Grotesk and the Caveat hand notes, set interface text in Caveat, or put all-caps labels above headings.
 - Don't run anything but the sky band full-bleed.
 Do:
 - Do keep taxi yellow (#f2c230) to live, active or chosen states.

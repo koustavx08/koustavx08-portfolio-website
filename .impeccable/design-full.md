@@ -57,6 +57,12 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.333
+  note:
+    fontFamily: "Caveat, cursive"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "0"
 rounded:
   cell: "2px"
   lg: "12px"
@@ -177,6 +183,7 @@ A warm-neutral ground in two themes with a single enamel-yellow accent; every ne
 
 **Display Font:** Schibsted Grotesk (with system-ui, sans-serif)
 **Body Font:** Schibsted Grotesk (with system-ui, sans-serif)
+**Note Font:** Caveat (with cursive), handwritten margin notes only
 
 **Character:** One sturdy, slightly newsprint grotesk doing every job. It reads like a local signboard set carefully: plain, warm, a little tight at the top sizes.
 
@@ -190,7 +197,7 @@ A warm-neutral ground in two themes with a single enamel-yellow accent; every ne
 - **Badge** (500, 0.75rem): The "now" badge on a current role.
 
 ### Named Rules
-**The One Family Rule.** One typeface. Hierarchy comes from four size steps (24 / 18 / 15 / 13px) and three weights (600 / 500 / 400), never from a second face or from all-caps labels.
+**The One Family Rule.** One typeface for the interface: Schibsted Grotesk. Caveat is the single exception, only for the handwritten margin notes (.hand-note). Hierarchy comes from four size steps (24 / 18 / 15 / 13px) and three weights (600 / 500 / 400), never from a second face or from all-caps labels.
 
 **The Snap Numerals Rule.** Every number that changes or lines up (time, temperature, dates, durations, contribution counts, phone number) is set in tabular numerals, so values snap in place instead of jittering.
 
@@ -278,5 +285,5 @@ The header instrument line, the GitHub contribution graph and the Spotify line e
 - **Don't** use yellow to decorate or to highlight static facts.
 - **Don't** drop the tram wires, rooftops or live Kolkata line from the sky; they are what keep the reference-inspired header his own.
 - **Don't** open a page with a centred hero, big name and three buttons.
-- **Don't** add a second typeface or all-caps labels above headings.
+- **Don't** add a typeface beyond Schibsted Grotesk and the Caveat hand notes, set interface text in Caveat, or put all-caps labels above headings.
 - **Don't** run anything but the sky band full-bleed.
