@@ -15,7 +15,9 @@ const ICONS: Record<string, LucideIcon> = {
 }
 
 export function TabNav({ items }: { items: NavItem[] }) {
-  const pathname = usePathname()
+  const path = usePathname()
+  // On Vercel, ISR re-renders the home page as "/index"; the browser says "/". Unmatched, they break hydration.
+  const pathname = path === "/index" ? "/" : path
   const reducedMotion = useReducedMotion()
 
   return (
