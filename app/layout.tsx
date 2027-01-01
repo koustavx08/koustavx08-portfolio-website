@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Caveat, Schibsted_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "next-themes"
 import { SiteHeader } from "@/components/site-header"
 import { Footer } from "@/components/footer"
@@ -65,6 +66,7 @@ export default function RootLayout({
           <NowPlayingPill />
         </ThemeProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
