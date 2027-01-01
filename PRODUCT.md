@@ -20,7 +20,7 @@ Someone who both ships production software (co-founder of akipoly, full-stack wo
 
 ## Operating Context
 
-Visitors arrive from a resume link, LinkedIn, GitHub, or event networking, often on a phone. Recruiters compare several portfolios in a sitting. The site is a Next.js app deployed on Vercel at https://koustavx08.vercel.app.
+Visitors arrive from a resume link, LinkedIn, GitHub, or event networking, often on a phone. Recruiters compare several portfolios in a sitting. The site is a Next.js app deployed on Vercel at https://koustavx08.runs-on.dev.
 
 ## Capabilities and Constraints
 

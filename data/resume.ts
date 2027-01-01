@@ -15,7 +15,7 @@ export const DATA = {
   name: "Koustav Singh",
   initials: "KS",
   handle: "koustavx08",
-  url: "https://koustavx08.vercel.app",
+  url: "https://koustavx08.runs-on.dev",
   location: "Kolkata, India",
   headline: "Full-Stack Software Engineer & Web3 Developer",
   description: "Koustav Singh is a full-stack software engineer and Web3 developer in Kolkata, India. Explore his AI projects, work experience and developer communities.",
